@@ -1,4 +1,4 @@
-# TODO — claude-seo
+# TODO — codex-seo
 
 ## Completed in v1.2.0
 
@@ -16,8 +16,8 @@
 
 ## Deferred from Community Feedback
 
-- [ ] **Reduce Bash scope on agents** (Priority: Medium, from @artyomsv #7)
-  Evaluate which agents truly need Bash access. Consider replacing with WebFetch where possible.
+- [ ] **Reduce Bash scope on analyzers** (Priority: Medium, from @artyomsv #7)
+  Evaluate which analyzers truly need Bash access. Consider replacing with WebFetch where possible.
 
 - [ ] **Docker-based script execution** (Priority: Low, from @artyomsv #7)
   Sandbox Python scripts in Docker for users who want extra isolation.
@@ -25,12 +25,12 @@
 - [ ] **Opencode compatibility** (Priority: Low, from @Ehtz #4)
   Adapt skill architecture for Opencode. @kylewhirl already ported to OpenAI Codex.
 
-- [ ] **Subagent timeout/compact handling** (Priority: Medium, from @JawandS #3)
-  Primary agent sometimes terminates before subagents finish. Consider encouraging subagents
+- [ ] **Parallel analyzer timeout/compact handling** (Priority: Medium, from @JawandS #3)
+  Main workflow sometimes terminates before parallel analyzers finish. Consider encouraging parallel analyzers
   to run /compact and adding explicit wait logic.
 
 - [ ] **Native Chrome tools vs Playwright** (Priority: Medium, from @artyomsv #7, @btafoya PR #8)
-  Claude Code has native browser automation. Evaluate replacing Playwright with built-in tools
+  Codex environments may provide native browser automation. Evaluate replacing Playwright with built-in tools
   to eliminate the ~200MB Chromium dependency.
 
 ## Deferred from February 2026 Research Report

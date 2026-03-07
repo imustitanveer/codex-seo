@@ -1,117 +1,116 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Claude SEO Installer
-# Wraps everything in main() to prevent partial execution on network failure
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEFAULT_CODEX_HOME="${CODEX_HOME:-${HOME}/.codex}"
+TARGET_DIR="${DEFAULT_CODEX_HOME}/skills"
+INSTALL_CLAUDE="false"
+INSTALL_DEPS="true"
+INSTALL_PLAYWRIGHT="false"
 
-main() {
-    SKILL_DIR="${HOME}/.claude/skills/seo"
-    AGENT_DIR="${HOME}/.claude/agents"
-    REPO_URL="https://github.com/AgriciDaniel/claude-seo"
+usage() {
+  cat <<USAGE
+Codex SEO installer
 
-    echo "════════════════════════════════════════"
-    echo "║   Claude SEO - Installer             ║"
-    echo "║   Claude Code SEO Skill              ║"
-    echo "════════════════════════════════════════"
-    echo ""
+Usage:
+  ./install.sh [options]
 
-    # Check prerequisites
-    command -v python3 >/dev/null 2>&1 || { echo "✗ Python 3 is required but not installed."; exit 1; }
-    command -v git >/dev/null 2>&1 || { echo "✗ Git is required but not installed."; exit 1; }
-
-    # Check Python version
-    PYTHON_VERSION=$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
-    echo "✓ Python ${PYTHON_VERSION} detected"
-
-    # Create directories
-    mkdir -p "${SKILL_DIR}"
-    mkdir -p "${AGENT_DIR}"
-
-    # Clone or update
-    TEMP_DIR=$(mktemp -d)
-    trap "rm -rf ${TEMP_DIR}" EXIT
-
-    echo "↓ Downloading Claude SEO..."
-    git clone --depth 1 "${REPO_URL}" "${TEMP_DIR}/claude-seo" 2>/dev/null
-
-    # Copy skill files
-    echo "→ Installing skill files..."
-    cp -r "${TEMP_DIR}/claude-seo/seo/"* "${SKILL_DIR}/"
-
-    # Copy sub-skills
-    if [ -d "${TEMP_DIR}/claude-seo/skills" ]; then
-        for skill_dir in "${TEMP_DIR}/claude-seo/skills"/*/; do
-            skill_name=$(basename "${skill_dir}")
-            target="${HOME}/.claude/skills/${skill_name}"
-            mkdir -p "${target}"
-            cp -r "${skill_dir}"* "${target}/"
-        done
-    fi
-
-    # Copy schema templates
-    if [ -d "${TEMP_DIR}/claude-seo/schema" ]; then
-        mkdir -p "${SKILL_DIR}/schema"
-        cp -r "${TEMP_DIR}/claude-seo/schema/"* "${SKILL_DIR}/schema/"
-    fi
-
-    # Copy reference docs
-    if [ -d "${TEMP_DIR}/claude-seo/pdf" ]; then
-        mkdir -p "${SKILL_DIR}/pdf"
-        cp -r "${TEMP_DIR}/claude-seo/pdf/"* "${SKILL_DIR}/pdf/"
-    fi
-
-    # Copy agents
-    echo "→ Installing subagents..."
-    cp -r "${TEMP_DIR}/claude-seo/agents/"*.md "${AGENT_DIR}/" 2>/dev/null || true
-
-    # Copy shared scripts
-    if [ -d "${TEMP_DIR}/claude-seo/scripts" ]; then
-        mkdir -p "${SKILL_DIR}/scripts"
-        cp -r "${TEMP_DIR}/claude-seo/scripts/"* "${SKILL_DIR}/scripts/"
-    fi
-
-    # Copy hooks
-    if [ -d "${TEMP_DIR}/claude-seo/hooks" ]; then
-        mkdir -p "${SKILL_DIR}/hooks"
-        cp -r "${TEMP_DIR}/claude-seo/hooks/"* "${SKILL_DIR}/hooks/"
-        chmod +x "${SKILL_DIR}/hooks/"*.sh 2>/dev/null || true
-        chmod +x "${SKILL_DIR}/hooks/"*.py 2>/dev/null || true
-    fi
-
-    # Copy requirements.txt to skill dir so users can retry later
-    cp "${TEMP_DIR}/claude-seo/requirements.txt" "${SKILL_DIR}/requirements.txt" 2>/dev/null || true
-
-    # Install Python dependencies (venv preferred, --user fallback)
-    echo "→ Installing Python dependencies..."
-    VENV_DIR="${SKILL_DIR}/.venv"
-    if python3 -m venv "${VENV_DIR}" 2>/dev/null; then
-        "${VENV_DIR}/bin/pip" install --quiet -r "${TEMP_DIR}/claude-seo/requirements.txt" 2>/dev/null && \
-            echo "  ✓ Installed in venv at ${VENV_DIR}" || \
-            echo "  ⚠  Venv pip install failed. Run: ${VENV_DIR}/bin/pip install -r ${SKILL_DIR}/requirements.txt"
-    else
-        pip install --quiet --user -r "${TEMP_DIR}/claude-seo/requirements.txt" 2>/dev/null || \
-        echo "  ⚠  Could not auto-install. Run: pip install --user -r ${SKILL_DIR}/requirements.txt"
-    fi
-
-    # Optional: Install Playwright browsers (for screenshot analysis)
-    echo "→ Installing Playwright browsers (optional, for visual analysis)..."
-    if [ -f "${VENV_DIR}/bin/playwright" ]; then
-        "${VENV_DIR}/bin/python" -m playwright install chromium 2>/dev/null || \
-        echo "  ⚠  Playwright install failed. Visual analysis will use WebFetch fallback."
-    else
-        python3 -m playwright install chromium 2>/dev/null || \
-        echo "  ⚠  Playwright install failed. Visual analysis will use WebFetch fallback."
-    fi
-
-    echo ""
-    echo "✓ Claude SEO installed successfully!"
-    echo ""
-    echo "Usage:"
-    echo "  1. Start Claude Code:  claude"
-    echo "  2. Run commands:       /seo audit https://example.com"
-    echo ""
-    echo "Python deps location: ${SKILL_DIR}/requirements.txt"
-    echo "To uninstall: curl -fsSL ${REPO_URL}/raw/main/uninstall.sh | bash"
+Options:
+  --target <dir>          Install skills into this directory (default: ${DEFAULT_CODEX_HOME}/skills)
+  --with-claude-legacy    Also install a legacy copy into ~/.claude/skills
+  --skip-deps             Skip Python dependency installation
+  --with-playwright       Install Playwright Chromium (optional)
+  -h, --help              Show this help
+USAGE
 }
 
-main "$@"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --target)
+      TARGET_DIR="$2"
+      shift 2
+      ;;
+    --with-claude-legacy)
+      INSTALL_CLAUDE="true"
+      shift
+      ;;
+    --skip-deps)
+      INSTALL_DEPS="false"
+      shift
+      ;;
+    --with-playwright)
+      INSTALL_PLAYWRIGHT="true"
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage
+      exit 1
+      ;;
+  esac
+done
+
+command -v python3 >/dev/null 2>&1 || { echo "python3 is required." >&2; exit 1; }
+
+mkdir -p "${TARGET_DIR}"
+
+echo "Installing Codex SEO skills to: ${TARGET_DIR}"
+
+for skill_dir in "${ROOT_DIR}/skills"/*/; do
+  [[ -d "${skill_dir}" ]] || continue
+  skill_name="$(basename "${skill_dir}")"
+  dest="${TARGET_DIR}/${skill_name}"
+  rm -rf "${dest}"
+  mkdir -p "${dest}"
+  cp -R "${skill_dir}"* "${dest}/"
+done
+
+# Install shared resources used by multiple skills.
+for shared in schema pdf scripts hooks requirements.txt; do
+  if [[ -e "${ROOT_DIR}/${shared}" ]]; then
+    rm -rf "${TARGET_DIR}/seo-shared-${shared}" 2>/dev/null || true
+    if [[ -d "${ROOT_DIR}/${shared}" ]]; then
+      mkdir -p "${TARGET_DIR}/seo-shared-${shared}"
+      cp -R "${ROOT_DIR}/${shared}/"* "${TARGET_DIR}/seo-shared-${shared}/" 2>/dev/null || true
+    else
+      cp "${ROOT_DIR}/${shared}" "${TARGET_DIR}/seo-shared-${shared}"
+    fi
+  fi
+done
+
+if [[ "${INSTALL_CLAUDE}" == "true" ]]; then
+  CLAUDE_DIR="${HOME}/.claude/skills"
+  mkdir -p "${CLAUDE_DIR}"
+  for skill_dir in "${ROOT_DIR}/skills"/*/; do
+    [[ -d "${skill_dir}" ]] || continue
+    skill_name="$(basename "${skill_dir}")"
+    dest="${CLAUDE_DIR}/${skill_name}"
+    rm -rf "${dest}"
+    mkdir -p "${dest}"
+    cp -R "${skill_dir}"* "${dest}/"
+  done
+  echo "Legacy Claude install completed at: ${CLAUDE_DIR}"
+fi
+
+if [[ "${INSTALL_DEPS}" == "true" && -f "${ROOT_DIR}/requirements.txt" ]]; then
+  echo "Installing Python dependencies from requirements.txt"
+  python3 -m pip install --quiet -r "${ROOT_DIR}/requirements.txt" || {
+    echo "Dependency install failed. Run manually:" >&2
+    echo "python3 -m pip install -r ${ROOT_DIR}/requirements.txt" >&2
+  }
+fi
+
+if [[ "${INSTALL_PLAYWRIGHT}" == "true" ]]; then
+  echo "Installing Playwright Chromium"
+  python3 -m playwright install chromium || {
+    echo "Playwright install failed; visual analysis scripts may be unavailable." >&2
+  }
+fi
+
+echo "Done."
+echo "Codex skills installed under: ${TARGET_DIR}"
+echo "Invoke with explicit skill names (example): \$seo-audit https://example.com"

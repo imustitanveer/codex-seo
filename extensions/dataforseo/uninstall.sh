@@ -1,39 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-main() {
-    echo "→ Uninstalling DataForSEO extension..."
+TARGET_DIR="${CODEX_HOME:-${HOME}/.codex}/skills"
 
-    # Remove skill
-    rm -rf "${HOME}/.claude/skills/seo-dataforseo"
+if [[ "${1:-}" == "--target" ]]; then
+  TARGET_DIR="$2"
+fi
 
-    # Remove agent
-    rm -f "${HOME}/.claude/agents/seo-dataforseo.md"
-
-    # Remove field config
-    rm -f "${HOME}/.claude/skills/seo/dataforseo-field-config.json"
-
-    # Remove MCP server entry from settings.json
-    SETTINGS_FILE="${HOME}/.claude/settings.json"
-    if [ -f "${SETTINGS_FILE}" ]; then
-        python3 -c "
-import json, os
-settings_path = '${SETTINGS_FILE}'
-with open(settings_path, 'r') as f:
-    settings = json.load(f)
-if 'mcpServers' in settings and 'dataforseo' in settings['mcpServers']:
-    del settings['mcpServers']['dataforseo']
-    if not settings['mcpServers']:
-        del settings['mcpServers']
-    with open(settings_path, 'w') as f:
-        json.dump(settings, f, indent=2)
-    print('  ✓ Removed dataforseo from settings.json')
-else:
-    print('  ✓ No dataforseo entry in settings.json')
-" 2>/dev/null || echo "  ⚠  Could not auto-remove MCP config. Remove 'dataforseo' from ~/.claude/settings.json manually."
-    fi
-
-    echo "✓ DataForSEO extension uninstalled."
-}
-
-main "$@"
+rm -rf "${TARGET_DIR}/seo-dataforseo"
+echo "Removed: ${TARGET_DIR}/seo-dataforseo"
+echo "If configured, remove dataforseo MCP server from your Codex MCP settings manually."

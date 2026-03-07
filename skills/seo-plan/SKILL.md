@@ -74,12 +74,12 @@ description: >
 ## Industry Templates
 
 Load from `assets/` directory:
-- `saas.md` — SaaS/software companies
-- `local-service.md` — Local service businesses
-- `ecommerce.md` — E-commerce stores
-- `publisher.md` — Content publishers/media
-- `agency.md` — Agencies and consultancies
-- `generic.md` — General business template
+- `assets/saas.md` — SaaS/software companies
+- `assets/local-service.md` — Local service businesses
+- `assets/ecommerce.md` — E-commerce stores
+- `assets/publisher.md` — Content publishers/media
+- `assets/agency.md` — Agencies and consultancies
+- `assets/generic.md` — General business template
 
 ## Output
 

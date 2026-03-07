@@ -1,45 +1,57 @@
 ---
 name: seo-audit
 description: >
-  Full website SEO audit with parallel subagent delegation. Crawls up to 500
-  pages, detects business type, delegates to 6 specialists, generates health
-  score. Use when user says "audit", "full SEO check", "analyze my site",
-  or "website health check".
+  Run a full website SEO audit in Codex: crawl up to 500 pages, evaluate technical
+  SEO, content quality, on-page signals, schema, performance, images, and AI search
+  readiness, then produce a health score and prioritized action plan.
 ---
 
-# Full Website SEO Audit
+# Full Website SEO Audit (Codex)
 
-## Process
+Use this skill when the user asks for a full SEO audit, website health check, or complete SEO analysis of a domain.
 
-1. **Fetch homepage** — use `scripts/fetch_page.py` to retrieve HTML
-2. **Detect business type** — analyze homepage signals per seo orchestrator
-3. **Crawl site** — follow internal links up to 500 pages, respect robots.txt
-4. **Delegate to subagents** (if available, otherwise run inline sequentially):
-   - `seo-technical` — robots.txt, sitemaps, canonicals, Core Web Vitals, security headers
-   - `seo-content` — E-E-A-T, readability, thin content, AI citation readiness
-   - `seo-schema` — detection, validation, generation recommendations
-   - `seo-sitemap` — structure analysis, quality gates, missing pages
-   - `seo-performance` — LCP, INP, CLS measurements
-   - `seo-visual` — screenshots, mobile testing, above-fold analysis
-5. **Score** — aggregate into SEO Health Score (0-100)
-6. **Report** — generate prioritized action plan
+## Invocation
+
+- Explicit: `$seo-audit` followed by URL and scope
+- Natural language: "Run a full SEO audit for https://example.com"
+
+## Workflow
+
+1. Fetch homepage HTML using `scripts/fetch_page.py`.
+2. Detect business type from homepage signals.
+3. Crawl internal URLs (up to 500 pages), respecting robots.txt and redirect limits.
+4. Run category analysis:
+   - Technical SEO: crawlability, indexability, security, canonicalization, CWV
+   - Content quality: E-E-A-T signals, thin/duplicate content, readability
+   - On-page SEO: titles, meta descriptions, headings, internal linking
+   - Structured data: schema presence, quality, and opportunities
+   - Performance: LCP, INP, CLS and rendering bottlenecks
+   - Images: alt text coverage, size/format/compression issues
+   - AI search readiness: citability structure and authority signals
+5. Aggregate results into an SEO Health Score (0-100).
+6. Produce a prioritized remediation plan (Critical, High, Medium, Low).
 
 ## Crawl Configuration
 
-```
-Max pages: 500
-Respect robots.txt: Yes
-Follow redirects: Yes (max 3 hops)
-Timeout per page: 30 seconds
-Concurrent requests: 5
-Delay between requests: 1 second
-```
+- Max pages: 500
+- Respect robots.txt: Yes
+- Follow redirects: Yes (max 3 hops)
+- Timeout per page: 30 seconds
+- Concurrent requests: 5
+- Delay between requests: 1 second
 
-## Output Files
+## Helper Scripts
 
-- `FULL-AUDIT-REPORT.md` — Comprehensive findings
-- `ACTION-PLAN.md` — Prioritized recommendations (Critical → High → Medium → Low)
-- `screenshots/` — Desktop + mobile captures (if Playwright available)
+- `scripts/fetch_page.py`: fetch HTML with redirect handling and SSRF protection
+- `scripts/parse_html.py`: parse titles, meta, headings, links, schema, word count
+- `scripts/analyze_visual.py`: Playwright checks for above-the-fold and mobile basics
+- `scripts/capture_screenshot.py`: screenshot capture for desktop/mobile evidence
+
+## Output Artifacts
+
+- `FULL-AUDIT-REPORT.md`: complete findings and evidence
+- `ACTION-PLAN.md`: prioritized fixes with impact and urgency
+- `screenshots/`: desktop/mobile captures (if Playwright is available)
 
 ## Scoring Weights
 
@@ -53,59 +65,6 @@ Delay between requests: 1 second
 | Images | 5% |
 | AI Search Readiness | 5% |
 
-## Report Structure
+## Optional Live Data Enrichment
 
-### Executive Summary
-- Overall SEO Health Score (0-100)
-- Business type detected
-- Top 5 critical issues
-- Top 5 quick wins
-
-### Technical SEO
-- Crawlability issues
-- Indexability problems
-- Security concerns
-- Core Web Vitals status
-
-### Content Quality
-- E-E-A-T assessment
-- Thin content pages
-- Duplicate content issues
-- Readability scores
-
-### On-Page SEO
-- Title tag issues
-- Meta description problems
-- Heading structure
-- Internal linking gaps
-
-### Schema & Structured Data
-- Current implementation
-- Validation errors
-- Missing opportunities
-
-### Performance
-- LCP, INP, CLS scores
-- Resource optimization needs
-- Third-party script impact
-
-### Images
-- Missing alt text
-- Oversized images
-- Format recommendations
-
-### AI Search Readiness
-- Citability score
-- Structural improvements
-- Authority signals
-
-## Priority Definitions
-
-- **Critical**: Blocks indexing or causes penalties (fix immediately)
-- **High**: Significantly impacts rankings (fix within 1 week)
-- **Medium**: Optimization opportunity (fix within 1 month)
-- **Low**: Nice to have (backlog)
-
-## DataForSEO Integration (Optional)
-
-If DataForSEO MCP tools are available, spawn the `seo-dataforseo` agent alongside existing subagents to enrich the audit with live data: real SERP positions, backlink profiles with spam scores, on-page analysis (Lighthouse), business listings, and AI visibility checks (ChatGPT scraper, LLM mentions).
+If DataForSEO MCP tools are available, enrich the audit with live SERP, backlinks, on-page/lighthouse data, listings, and AI visibility signals.

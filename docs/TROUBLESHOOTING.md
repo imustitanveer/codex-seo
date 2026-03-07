@@ -1,236 +1,59 @@
-# Troubleshooting
+# Troubleshooting (Codex)
 
-## Common Issues
+## Skill not loading
 
-### Skill Not Loading
-
-**Symptom:** `/seo` command not recognized
-
-**Solutions:**
-
-1. Verify installation:
+- Confirm installation path:
 ```bash
-ls ~/.claude/skills/seo/SKILL.md
+ls "${CODEX_HOME:-$HOME/.codex}/skills"
+```
+- Confirm skill manifest exists:
+```bash
+ls "${CODEX_HOME:-$HOME/.codex}/skills/seo-audit/SKILL.md"
+```
+- Reinstall:
+```bash
+./install.sh
 ```
 
-2. Check SKILL.md has proper frontmatter:
-```bash
-head -5 ~/.claude/skills/seo/SKILL.md
-```
-Should start with `---` followed by YAML.
+## Python dependency errors
 
-3. Restart Claude Code:
+Install manually:
 ```bash
-claude
+python3 -m pip install -r requirements.txt
 ```
 
-4. Re-run installer:
+## Playwright errors
+
+Install browser runtime:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/claude-seo/main/install.sh | bash
+python3 -m playwright install chromium
 ```
 
----
-
-### Python Dependency Errors
-
-**Symptom:** `ModuleNotFoundError: No module named 'requests'`
-
-**Solution:**
-
-As of v1.2.0, dependencies are installed in a venv. Try:
+## Script permission errors
 
 ```bash
-# Use the venv pip
-~/.claude/skills/seo/.venv/bin/pip install -r ~/.claude/skills/seo/requirements.txt
+chmod +x scripts/*.py hooks/*.py hooks/*.sh
+chmod +x skills/seo-audit/scripts/*.py
 ```
 
-If the venv doesn't exist, install with `--user`:
+## Validation failures
+
+Run the validator:
 ```bash
-pip install --user -r ~/.claude/skills/seo/requirements.txt
+python3 scripts/validate_codex_skills.py
 ```
 
-Or install individually:
-```bash
-pip install --user beautifulsoup4 requests lxml playwright Pillow urllib3 validators
-```
+Fix any missing `SKILL.md`, bad frontmatter, or broken script path reports.
 
-### requirements.txt Not Found
+## MCP integration not available
 
-**Symptom:** `No such file: requirements.txt` after install
+If extension skills mention MCP tools but tools are unavailable:
+- confirm MCP server is configured in your Codex MCP settings
+- check credentials and environment variables
+- retry after restarting Codex
 
-**Solution:** As of v1.2.0, requirements.txt is copied to the skill directory:
+## Slow audits
 
-```bash
-ls ~/.claude/skills/seo/requirements.txt
-```
-
-If missing, download it directly:
-```bash
-curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/claude-seo/main/requirements.txt \
-  -o ~/.claude/skills/seo/requirements.txt
-```
-
-### Windows Python Detection Issues
-
-**Symptom:** `python is not recognized` or `pip points to wrong Python`
-
-**Solution (v1.2.0+):** The Windows installer now tries both `python` and `py -3`. If both fail:
-
-1. Install Python from [python.org](https://python.org) and check "Add to PATH"
-2. Or use the Windows launcher: `py -3 -m pip install -r requirements.txt`
-3. Use `python -m pip` instead of bare `pip`
-
----
-
-### Playwright Screenshot Errors
-
-**Symptom:** `playwright._impl._errors.Error: Executable doesn't exist`
-
-**Solution:**
-```bash
-playwright install chromium
-```
-
-If that fails:
-```bash
-pip install playwright
-python -m playwright install chromium
-```
-
----
-
-### Permission Denied Errors
-
-**Symptom:** `Permission denied` when running scripts
-
-**Solution:**
-```bash
-chmod +x ~/.claude/skills/seo/scripts/*.py
-chmod +x ~/.claude/skills/seo/hooks/*.py
-chmod +x ~/.claude/skills/seo/hooks/*.sh
-```
-
----
-
-### Hook Not Triggering
-
-**Symptom:** Schema validation hook not running
-
-**Check:**
-
-1. Verify hook is in settings:
-```bash
-cat ~/.claude/settings.json
-```
-
-2. Ensure correct path:
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 ~/.claude/skills/seo/hooks/validate-schema.py \"$FILE_PATH\"",
-            "exitCodes": { "2": "block" }
-          }
-        ]
-      }
-    ]
-  }
-}
-```
-
-3. Test hook directly:
-```bash
-python3 ~/.claude/skills/seo/hooks/validate-schema.py test.html
-```
-
----
-
-### Subagent Not Found
-
-**Symptom:** `Agent 'seo-technical' not found`
-
-**Solution:**
-
-1. Verify agent files exist:
-```bash
-ls ~/.claude/agents/seo-*.md
-```
-
-2. Check agent frontmatter:
-```bash
-head -5 ~/.claude/agents/seo-technical.md
-```
-
-3. Re-install agents:
-```bash
-cp /path/to/claude-seo/agents/*.md ~/.claude/agents/
-```
-
----
-
-### Timeout Errors
-
-**Symptom:** `Request timed out after 30 seconds`
-
-**Solutions:**
-
-1. The target site may be slow — try again
-2. Increase timeout in script calls
-3. Check your network connection
-4. Some sites block automated requests
-
----
-
-### Schema Validation False Positives
-
-**Symptom:** Hook blocks valid schema
-
-**Check:**
-
-1. Ensure placeholders are replaced
-2. Verify @context is `https://schema.org`
-3. Check for deprecated types (HowTo, SpecialAnnouncement)
-4. Validate at [Google's Rich Results Test](https://search.google.com/test/rich-results)
-
----
-
-### Slow Audit Performance
-
-**Symptom:** Full audit takes too long
-
-**Solutions:**
-
-1. Audit crawls up to 500 pages — large sites take time
-2. Subagents run in parallel to speed up analysis
-3. For faster checks, use `/seo page` on specific URLs
-4. Check if site has slow response times
-
----
-
-## Getting Help
-
-1. **Check the docs:** Review [COMMANDS.md](COMMANDS.md) and [ARCHITECTURE.md](ARCHITECTURE.md)
-
-2. **GitHub Issues:** Report bugs at the repository
-
-3. **Logs:** Check Claude Code's output for error details
-
-## Debug Mode
-
-To see detailed output, check Claude Code's internal logs or run scripts directly:
-
-```bash
-# Test fetch
-python3 ~/.claude/skills/seo/scripts/fetch_page.py https://example.com
-
-# Test parse
-python3 ~/.claude/skills/seo/scripts/parse_html.py page.html --json
-
-# Test screenshot
-python3 ~/.claude/skills/seo/scripts/capture_screenshot.py https://example.com
-```
+- Limit scope and page count in your prompt
+- Run page-level analysis first (`$seo-page`) before full audit
+- Use DataForSEO enrichment only when needed (cost + latency tradeoff)

@@ -1,0 +1,508 @@
+{
+  "title": "aiByMusti",
+  "meta_description": null,
+  "meta_robots": null,
+  "canonical": null,
+  "h1": [
+    "Mustassum \"Musti\" Tanvir",
+    "Want to Work Together?",
+    "About Me",
+    "Skills",
+    "Python",
+    "Golang",
+    "JavaScript",
+    "TypeScript",
+    "Tensorflow",
+    "Pytorch",
+    "LangChain",
+    "MLX",
+    "Next.js",
+    "React.js",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Node.js",
+    "Flask",
+    "FastAPI",
+    "REST API",
+    "ChromaDB",
+    "FAISS",
+    "Postgres",
+    "SQL",
+    "MongoDB",
+    "Git",
+    "Docker",
+    "AWS",
+    "CI/CD",
+    "Agile",
+    "MLOps",
+    "Experience",
+    "Tech Lead",
+    "OdinDesk, Remote",
+    "JUN 2025 - Present",
+    "Python",
+    "LangChain",
+    "Chromadb",
+    "MLX",
+    "Bark",
+    "Next.js",
+    "Typescript",
+    "Tailwind CSS",
+    "MongoDB",
+    "AWS",
+    "Fullstack AI Developer",
+    "Dam Pvt. Ltd, Karachi, Pakistan",
+    "APR 2025 - Present",
+    "Python",
+    "Tensorflow",
+    "Pytorch",
+    "MLX",
+    "Unsloth AI",
+    "React.js",
+    "Next.js",
+    "Javascript",
+    "Typescript",
+    "Tailwind CSS",
+    "MongoDB",
+    "AWS",
+    "cPanel",
+    "Founder & CEO",
+    "NeuroAudic, Karachi, Pakistan",
+    "JAN 2024 - Present",
+    "Python",
+    "Tensorflow",
+    "Raspberry Pi 5",
+    "Deep Neural Networks",
+    "Edge AI",
+    "Embedded Systems",
+    "ONNX",
+    "Freelance AI Developer",
+    "Self-Employed, Karachi, Pakistan",
+    "NOV 2022 - APR 2025",
+    "Python",
+    "Tensorflow",
+    "Pytorch",
+    "Scikit-Learn",
+    "Pandas",
+    "HTML",
+    "CSS",
+    "Javascript",
+    "Tailwind CSS",
+    "SQL",
+    "MongoDB",
+    "AWS",
+    "Incubatee",
+    "IU Core, Karachi, Pakistan",
+    "JAN 2024 - JUL 2024",
+    "Startup Incubation",
+    "Pitching and Fundraising",
+    "Market Research",
+    "Business Development",
+    "Lean Startup Methodology",
+    "Negotiations Officer",
+    "Appedology Pvt. Ltd., Karachi, Pakistan",
+    "FEB 2022 - SEP 2022",
+    "Client Communicaton",
+    "Risk Management",
+    "Awards",
+    "1st Position Get Innovative 4 Impact: Industry 4.0 and IOT Projects Competition",
+    "NED University, Karachi, Pakistan",
+    "APRIL 2024",
+    "Python",
+    "Tensorflow",
+    "Deep Neural Networks",
+    "Google Coral Dev Board",
+    "ONNX",
+    "1st Position Zindigi Prize Startup Competition: Campus Round",
+    "Iqra University, Karachi, Pakistan",
+    "MAY 2024",
+    "Pitching and Fundraising",
+    "Business Development",
+    "Lean Startup Methodology",
+    "2nd Position IEEEP STEP'24: Smart Tech Exhibition Projects",
+    "Expo Center, Karachi, Pakistan",
+    "SEP 2024",
+    "Python",
+    "Tensorflow",
+    "Raspberry Pi 5",
+    "Hailo NPU",
+    "Embedded Systems",
+    "Education",
+    "Bachelor of Computer Science",
+    "Iqra University, Karachi, Pakistan",
+    "JAN 2020 - DEC 2024",
+    "View Units",
+    "Intermediate in Computer Science",
+    "NCR CET, Karachi, Pakistan",
+    "AUG 2017 - AUG 2019",
+    "View Units",
+    "Projects",
+    "ContractWalla: GPT for Lawyers",
+    "Hall of Football",
+    "Tijori: AI-Powered Personal Finance Assistant",
+    "Cors\u00f3digo: Course Recommendation App",
+    "TradeBotX: Crypto Trading Bot",
+    "MediLingo: Healthcare Translator",
+    "Chess with Minmax & Alpha-Beta",
+    "Adversarial Examples for Neural Networks",
+    "AI Pet",
+    "BERT for NLP",
+    "Smart Home App",
+    "Connect 4 with AI"
+  ],
+  "h2": [
+    "AI & Full-Stack Developer",
+    "Languages",
+    "Frameworks",
+    "Backend",
+    "Databases",
+    "Practices"
+  ],
+  "h3": [],
+  "images": [
+    {
+      "src": "https://www.aibymusti.com/assets/photo-CSCkeVGB.jpeg",
+      "alt": null,
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/OdinDesk-CptBEOFB.png",
+      "alt": "odindesk",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/dam-C7MFHLln.png",
+      "alt": "dam",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/neuroaudic-cGS-jeDr.png",
+      "alt": "neuroaudic",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/logo-BARmJlQC.png",
+      "alt": "freelance",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/iucore-BOD2Wa1D.jpg",
+      "alt": "iucore",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/appedology-DHCvo_9s.jpeg",
+      "alt": "appedology",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/getinnov-UqOXoghM.jpeg",
+      "alt": "getinnov",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADgCAMAAADCMfHtAAABL1BMVEX///8hHyAAAAAgICD8/PwjISIcGhuTkZLe3t79//+urq44NjcLCAodHR0fHR739/fV1dXBwcEUFBQqKirx8PGlpaVsbGxQTk/6//8xMTGenJ18fHzk5OQZGRn///xzc3PNzc3v//+3t7c/Pz9eXl6Hh4daWlrCwsKrqapMqqBElY7/+v9PnZkuKSpJr5/q6uo6dnU3cWs3koQ+nZNFjYNCg39HR0fe//604+GAv7lqtKpisq5brKBfnZlfk5F/n51qu7BGu6o4Yl9yr6xKtaNIn5qc1NJJvLBtu7NMsqtJpZcsVlHh9fRHcWp/pJzN6+s2h3rH495ahH5CfHA1enFKkpOwz8yexMNNdHBggn88fnxwmpORr66x19XO7uyaycN5rp6t5t1/paSCzLtReHFMQFo+AAAMIUlEQVR4nO2aC1PiyBaAQ6cTCQbCBISogATwwWNAFHyNOg9l3XGZVUachzPj7L13//9vuOd0JxAeWlulo9TW+cpSTBrIR3dOn9ONohAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRAEQRD/YvjUg9bwsTXRTDzmHB/wiadb01/x2eBKOLE4YI0ryeJiBo6/MFf9q18x1+G336y0us6lw1x2QSo2NnZsxhLLeXF4FQ7PEpyHzawkkbXTYKjaaFhgbMHrrBJ7Ab/DzFazWdtkjKXj4qnLbEl8CIVFxtTiPJxYtrzDswRXLIRbXNmw7Th0iGZKQ5XlZRPP0F5MQisrEykyU5xZlp8BfBbpvMV5csFmcWX2DD2gL+I2K8AFJxNeH0azKj7ggz5c9O/NFGNJRRqKp815xzN5RZlhw2SCreJtNTBMrbG0NdXQ2hFSog/hd4lzccdyOapn0xAucY2l8M/QcCVpsxW85nFDHJhFcBKGlgaDWYYezmfYECIgKyZFXBkaKnlTjMMJQx7Oqg1PJcOY4kUk7/QMGuIQ22AszMcNlQWTrU/2od9GqMSZPXihyGpYmU1DvE6MMkIxYMiVFfYyM2WUNtToaB9K1kTDGTRUlEYCrwpnjFFDrqTZPITO8T7Mi8cillpZFvYPl7DHZ9LQWsN4KB7ykVEKXZQwl4OG2M8WdBaGXamSkh8FnlibWcNluHiZak4YQnfpqmc4b8kWEJVYxjPk0MDcEEHYD0kzaLjAEmEvBx2ZLcT/EINCI31o5Ut401q+obIE2Ro+w1qfn0lDDrEimiitpQXFBmRt/ozvtVhmnqEqGiUYWyyIJ8qsjStLJjPXUqkiY8WMMnuGOA4DZJRGVISODW+UQt+kGRrFvRbZ9EJSzn8Dlfiyimd2IiIUpQZZ3GyAmTcfkIQuERM/1IfJQRPL++1lZ/6Itizup2pWJhxOeicsGZNnh5GrGdazgUd3/fXyUD5M2safSvxbMCTPfRm/ClBzJM8lCknm3DhLG4V8UpHrTF5UyaxOtIrIRkHistUqHM/lcu7u3v7Bm4ODV5JDSe1owPHxa1BOTrxykBcPF4SJzhwHY39iNe/nMFjJTzbCVvOr+eByW0S2YknF4Nzovqm/Rd6Xh2xvn28jnQqy+c5xlGRsymsP3mPjoYa41mbGQqNomhbSYiZLRyz/8uNMVdWRRrEQNAqZbKcwfLEIE89mSceoVt2TV6/eI6cSz7ED1Go1Idj8w3WM5Mto6E4eyVAbJyauP6Sb6bBMtqWhJuQF4oOI4ScRZSU/5wNDcY4l4W5zfjuToOTATdghlRoIbv7RdRTrpa5OXIFE18yHG8IoNb2eC8U02TfCUWDbLwKGUW3Y25r/QFVtzb9ZZB+GcJQ6u7+LIXp6WhcdCZLnAbZrrc1ms/mHg4YxVb7g4DUHbxJ7hD4cGuqSrK7HdM1/s6y5rgwM4SPQB3j9HFKj0aydHzd0nO4JDM/6KOhW2d7a2jqvtDc3QfGDMTSM2fok7DFWlz3D2GKxOC/RIIbYXgdFzYziG6ohfdFrUpx/6TXC49FEY8LQcLuu4wrkH8dxHcuxLAv+7b4GwQ/N5p+Owz3D2KKX/Y+wE3k8Q3/9V9AopMysvPPsNRymcSZkhvU8NoqkbFuEH81Miex1aAj34cXt7QWQ6Ro8l4Ppw3tWjleV7sf+Jiq+68EBKxHFF3mU3rrfcGzmyadNGT3FCd8wHmgBXZsv2mKAheSJEcPe8SHcb5XLyx50lJCUz+LGxcc+GjbfvXYChr+u5po09Jak0rZQNFPTDUWr5HwWb+GEKVZWRwzd3vlpHWa/raueW63m/GTGcHpXV+3+5k2/+a5rPJOhuH64+qgmQoCd5FMNxU/DhsALYZ1ZY4aG4+4d1WrX1+1W85NR5Y4hqg7H/XTVv+zf3PT7zZ7Bn9EQWTXxrXXUmjZK/UYi8IozA0PDUzyGmb3dan/5ZDjYidxw3c+b7cvLdrvZ/NJz+HMbCi2ZV9xtuG7qwrAwbggxxdmDzKXVbm++++yInMB1/wLh9s1Nu/k1g7fk8xpaVjYqAuXcfYZhXUwr5tKYIdym1arz47rVAqGrnlOF84b75xX8D4rNb3BvVnOBSGM+Rx/Ce+OZ+w2TMoPDRiP3IcIV41O71br52MVXqxrdb+DXury8bH4fpuvPa4hZWux+w4YmR+lIH3rnMLD8aN986xowWXDn4riFXPabn93hbv/QkI/zyw0bTOSh5tK9o1REGm2aIU6BEDu/uw5Ui4bba21toWH77x8OVyYMn3rGx8943TOM3GUodvGZNhlpAm2wugdBx/lxLA3bHy+MHFfGR6meXkmNs2Ipj8Ed8yG8eEnkZLgFeo9hKaaLRhk+3RABQfdnq1LZwsB6DBXTIMMZGoZ0ewI1+SjfXLnDkCsvWFREmqI1dcYXraALRSGiL47nNIEXQsH9Fta81632ny4E2lxgucY3lEl8kGjisQ39W1uuhK7HIOeHlNNc5v7UOJ6X4r5MTMMqis3dYZgTMcY9aXW2K9eQ4OzDTQkh1vmnho/B9D5Mrtq6eM+oGRfrNPDQT7B9QWhk6vLiYrhjMc0Q7sEq1IqV7W00rJQ7nzDuBN/JM4TPKTpG9pH7sJD0yeQXlk3mfaqyd7xVDLZuDVrlIynTFFU/lOLyu0PjsVTi3h6BIPRhZfvsfXn7p1OtTvahFtInl6Gyj9qHITOwQWPaXpmv2jtib9hbxVDt4DaO7S18aGbJ4lNGqRRU9o46INipVM7P3r4v1yvfnWn3Yba0MMnjfEfONxxfJ9Fw4Jhiw8xfxdBGz3vLOrpZ9JQmDSH97tXKUCd2aq2DN2DYKZcrJ7uc8/H58NfnpZOAIivJ5Ykpq4l+I01nKf92GTPkWEv8rJXL5fNO7fqzu3dYr5dr5fr2kVudmPGfw1A39SV/mNxpGGIJ/1scUwxhGjyv4ypb7fo3J+fcHuJqVLlTObpQBpP50xnqOCzlIz0WyprMnmsoIyvC0F+hmAQinRym2SVLGQy5wGoiThLVqrvfKZ/iIG31XJgk3NvD8/p5uVarHF/gyoYha4vYExlmA3FGXUzPrQdvcm+tLRTT5Tc1wdCGOxDi02ogGAwNMcRUq92TMvQgDstbUR8a7u5fYkURcpsfDqZyaPhSfLC/3tBciIfjHuEGjqFgci9HqW4WMj6NknieGpxHA6M0Bzn37cGhWO7unOw6Dla7MGp39yu4PgVz/yeY+vlTGmJOEzg6Vr/IGV8LzviZmI1FRVQdTlrDCrha5e5e/VSsdVf2u06Vi1UMbjjd/W1UbLWucGJ8YsN78GaLkaytwODGjalmalAKDfsQyvu9V3Xcsyif/3RRxZ8CMQeHyR+KjP53h0PhMcOGyoqtxTDriSiTsdTYPZB7MrX/uK7Bh9UEx6K4hnXizeZrF2qr2TXkShLibxRSnWhmMpa6vx2enb0/q9cuDAV3gQeGuRx3frQrYvmm+U0aarNiqI5n3nmmqaFoKLbjTRiBfYvdQ/A7K+/vigzUkUMUd7kdXGfE9Qww7De/dh25VhKyU4XIFDYaT2o4UR+uMlEWiG82Bg1hcj9Fw9q314L/DjkB9vcP5CZb5/q7bxgaSXmHTK6bPKlhspgVTvgl/xFDY+/07dn7Vze4AdPvXwq2BFgIQykFqQ1MlPXDz8awPpy2SfrMhlgBi42ZbNEarZ44Gr5Cv5v+zebNTVtQkWCpUet0UPG8NzQc32yXl/VgQ8vfx2fryj3f1vKqp8n3m2OixGDL+GxhCPEIIs1e/W15U/bg0PC6Valci01uoQcJ6/9cyNqy0zNe3/CBBRTnYSZ3W18o9yxQxpkouicNecnMxiCRFQlDxHspmC12Dw+bHz58aDbREYepWCptDUdpvX56fv77rpOzEuqUzd/BJnD84cumYbmvmyjc3QQq4KjcHc6Pn1Dicud4cQeCXiEhHr/MGNz92fzy5W/g69ePPsfI4Ns0h0c/e65S5Q1/63kqWv7hRfD4N/Lua3P/8eF/Bm5zi9nBP2AY3te/Bt8Ckyehwvhnl0cQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQBEEQxFPxfwuMpsz6gejGAAAAAElFTkSuQmCC",
+      "alt": "zindigi",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "data:image/png;base64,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",
+      "alt": "ieeep",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "data:image/png;base64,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",
+      "alt": "Iqra University, Karachi, Pakistan",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/ncr-luTAS8LJ.jpg",
+      "alt": "NCR CET, Karachi, Pakistan",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "data:image/png;base64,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",
+      "alt": "ContractWalla: GPT for Lawyers",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/hof-CjHf-Bf9.jpeg",
+      "alt": "Hall of Football",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/tijori-icon-BaIDg3dn.png",
+      "alt": "Tijori: AI-Powered Personal Finance Assistant",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/coursodigo-BMNIvmk5.png",
+      "alt": "Cors\u00f3digo: Course Recommendation App",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/cryptobot-CyjOYNM_.png",
+      "alt": "TradeBotX: Crypto Trading Bot",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/medilingo-B3kne4fk.png",
+      "alt": "MediLingo: Healthcare Translator",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "data:image/avif;base64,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",
+      "alt": "Chess with Minmax & Alpha-Beta",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/mnist-ZluuJLrJ.png",
+      "alt": "Adversarial Examples for Neural Networks",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/aipet-gZm36SeG.gif",
+      "alt": "AI Pet",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/bert-_7lpWQoF.png",
+      "alt": "BERT for NLP",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/smarthome-BSSgCpC0.jpg",
+      "alt": "Smart Home App",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/connect4-DboZSojA.jpg",
+      "alt": "Connect 4 with AI",
+      "width": null,
+      "height": null,
+      "loading": null
+    },
+    {
+      "src": "https://www.aibymusti.com/assets/logo-BARmJlQC.png",
+      "alt": null,
+      "width": null,
+      "height": null,
+      "loading": null
+    }
+  ],
+  "links": {
+    "internal": [
+      {
+        "href": "https://www.aibymusti.com/assets/resume-CEL7TdCo.pdf",
+        "text": "Resume",
+        "rel": []
+      }
+    ],
+    "external": [
+      {
+        "href": "https://github.com/imustitanveer",
+        "text": "Github",
+        "rel": []
+      },
+      {
+        "href": "https://www.linkedin.com/in/mustassum-tanvir/",
+        "text": "LinkedIn",
+        "rel": []
+      },
+      {
+        "href": "https://www.youtube.com/@100percentdank",
+        "text": "YoutubeCreated with Sketch.",
+        "rel": []
+      },
+      {
+        "href": "https://app.contractwalla.com/",
+        "text": "Live Demo",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://nfldarftnews.damwebserver.com/",
+        "text": "Live Demo",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/Coursodigo-Course-Recommendation-App",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://main.d18hp0k4mibbbl.amplifyapp.com/",
+        "text": "Live Demo",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/crypto-trading-bot",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://main.d18hp0k4mibbbl.amplifyapp.com/",
+        "text": "Live Demo",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://www.youtube.com/@100percentdank",
+        "text": "Youtube Video",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/medilingo-healthcare-translator",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://medilingo-gray.vercel.app/",
+        "text": "Live Demo",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/Chess-with-Alpha-Beta-Pruning",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/Adverserial-Examples_for_Neural-Networks_on_MNIST",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/AI-Pet",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/BERT-NLP",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/Smart-Home-React-Firebase",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer/Connect4-Minimax",
+        "text": "View Code",
+        "rel": [
+          "noopener",
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://github.com/imustitanveer",
+        "text": "",
+        "rel": [
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "https://linkedin.com/in/mustassum-tanvir",
+        "text": "",
+        "rel": [
+          "noreferrer"
+        ]
+      },
+      {
+        "href": "mailto:mustassum.tanveer@gmail.com",
+        "text": "",
+        "rel": []
+      }
+    ]
+  },
+  "schema": [],
+  "open_graph": {},
+  "twitter_card": {},
+  "word_count": 1419,
+  "hreflang": []
+}
