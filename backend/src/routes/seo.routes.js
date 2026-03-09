@@ -1,5 +1,6 @@
 const express = require("express");
 const validateRequest = require("../middleware/validateRequest");
+const { requireAuth } = require("../middleware/auth.middleware");
 const { withUrlSchema, sitemapGenerateSchema } = require("../utils/seoRequestSchemas");
 const {
   getScripts,
@@ -19,6 +20,8 @@ const router = express.Router();
 // Backward-compatible generic script routes.
 router.get("/scripts", getScripts);
 router.post("/run-script", runScript);
+
+router.use(requireAuth);
 
 router.post("/audit", validateRequest(withUrlSchema), audit);
 router.post("/technical", validateRequest(withUrlSchema), technical);

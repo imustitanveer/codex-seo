@@ -1,6 +1,4 @@
 const scriptRunner = require("../services/scriptRunner.service");
-const seoExecutionService = require("../services/seoExecution.service");
-const reportFormatter = require("../services/reportFormatter.service");
 const jobService = require("../services/job.service");
 const jobRunner = require("../services/jobRunner.service");
 const { successResponse } = require("../utils/apiResponse");
@@ -38,58 +36,28 @@ const runScript = async (req, res, next) => {
   }
 };
 
-const executeEndpoint =
-  (endpoint, { alwaysAsync = false } = {}) =>
-  async (req, res, next) => {
+const executeEndpoint = (endpoint) => async (req, res, next) => {
   const payload = req.validatedBody || req.body || {};
 
-  const task = async () => {
-    const execResult = await seoExecutionService.execute({
-      endpoint,
-      mode: payload.mode,
-      input: payload,
-      options: payload.options || {},
-    });
-
-    return reportFormatter.success({
-      mode: payload.mode,
-      endpoint,
-      input: payload,
-      summary: execResult.summary,
-      findings: execResult.findings,
-      recommendations: execResult.recommendations,
-      severity: execResult.severity,
-      score: execResult.score,
-      metadata: execResult.metadata,
-      rawArtifacts: execResult.rawArtifacts || {},
-      rawCodexOutput: execResult.rawCodexOutput || null,
-      errors: [],
-    });
-  };
-
   try {
-    if (alwaysAsync || payload.createJob) {
-      const job = await jobService.createJob({
-        endpoint,
-        mode: payload.mode,
-        input: payload,
-      });
+    const job = await jobService.createJob({
+      endpoint,
+      mode: payload.mode,
+      input: payload,
+      userId: req.user?.id || null,
+    });
 
-      await jobRunner.enqueue(job.jobId);
+    await jobRunner.enqueue(job.jobId);
 
-      return res.status(202).json({
-        success: true,
-        jobId: job.jobId,
-        status: job.status,
-        message: "SEO job queued for asynchronous processing",
-        endpoint,
-        mode: payload.mode,
-        timestamp: new Date().toISOString(),
-      });
-    }
-
-    const result = await task();
-    return res.status(200).json(result);
+    return res.status(202).json({
+      success: true,
+      jobId: job.jobId,
+      status: job.status,
+      message: "SEO job queued for asynchronous processing",
+      endpoint,
+      mode: payload.mode,
+      timestamp: new Date().toISOString(),
+    });
   } catch (error) {
     return next(error);
   }
@@ -98,7 +66,7 @@ const executeEndpoint =
 module.exports = {
   getScripts,
   runScript,
-  audit: executeEndpoint("audit", { alwaysAsync: true }),
+  audit: executeEndpoint("audit"),
   technical: executeEndpoint("technical"),
   schema: executeEndpoint("schema"),
   content: executeEndpoint("content"),

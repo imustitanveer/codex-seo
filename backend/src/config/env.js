@@ -8,10 +8,27 @@ const toNumber = (value, fallback) => {
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
+const toList = (value, fallback = []) => {
+  if (!value || typeof value !== "string") {
+    return fallback;
+  }
+  return value
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+};
+
 const env = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: toNumber(process.env.PORT, 3000),
   logLevel: process.env.LOG_LEVEL || "info",
+  corsAllowedOrigins: toList(process.env.CORS_ALLOWED_ORIGINS, ["http://localhost:3001"]),
+  jwtSecret: process.env.JWT_SECRET || "change-me-in-production",
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
+  bcryptRounds: toNumber(process.env.BCRYPT_ROUNDS, 12),
+  passwordResetTtlMs: toNumber(process.env.PASSWORD_RESET_TTL_MS, 3600000),
+  uploadsDir: process.env.UPLOADS_DIR || "../uploads",
+  profilePictureMaxBytes: toNumber(process.env.PROFILE_PICTURE_MAX_BYTES, 2 * 1024 * 1024),
   pythonBin: process.env.PYTHON_BIN || "python3",
   pythonScriptTimeoutMs: toNumber(process.env.PYTHON_SCRIPT_TIMEOUT_MS, 45000),
   codexTimeoutMs: toNumber(process.env.CODEX_TIMEOUT_MS, 300000),

@@ -25,11 +25,16 @@ const errorHandler = (err, req, res, next) => {
   }
 
   const status = err.statusCode || 500;
+  const code = err.code || "INTERNAL_ERROR";
+  const isMulterSize = code === "LIMIT_FILE_SIZE";
   res.status(status).json(
-    errorResponse(err.message || "Internal server error", {
-      code: err.code || "INTERNAL_ERROR",
-      details: err.details || null,
-    })
+    errorResponse(
+      isMulterSize ? "Uploaded file exceeds size limit" : err.message || "Internal server error",
+      {
+        code: isMulterSize ? "UPLOAD_FILE_TOO_LARGE" : code,
+        details: err.details || null,
+      }
+    )
   );
 };
 

@@ -124,6 +124,26 @@ Core endpoints:
 
 See `backend/README.md` for full request schemas and curl examples.
 
+## Frontend App (optional)
+
+A Next.js + Tailwind SaaS frontend lives in `frontend/` with:
+- landing page (`/`)
+- auth (`/signin`, `/signup`)
+- dashboard + async job submission (`/dashboard`)
+- job result pages (`/dashboard/jobs/[id]`)
+- profile management + avatar upload (`/profile`)
+
+Run frontend:
+
+```bash
+cd frontend
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+By default frontend calls backend at `http://localhost:3000` via `NEXT_PUBLIC_API_BASE_URL`.
+
 ## Validation
 
 Run:

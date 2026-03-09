@@ -18,6 +18,7 @@ const seoJobSchema = new mongoose.Schema(
   {
     endpoint: { type: String, required: true },
     mode: { type: String, enum: ["direct", "codex"], required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null, index: true },
     input: { type: mongoose.Schema.Types.Mixed, required: true },
     status: {
       type: String,

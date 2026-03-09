@@ -1,44 +1,19 @@
 # Codex SEO Backend API
 
-Production-oriented Express API for exposing Codex SEO capabilities in two modes:
-
-- `direct`: run local helper scripts/services directly
-- `codex`: run prompts through Codex SDK so skills are invoked in-repo
-
-`POST /api/seo/audit` is asynchronous and Mongo-backed:
-- request returns quickly with `jobId` + `status=queued`
-- job runs in background in-process
-- progress logs and final result persist in MongoDB `jobs` collection
-- client polls `GET /api/jobs/:id`
+Production-ready Express backend with:
+- JWT auth + user profile APIs
+- MongoDB persistence
+- async SEO job execution (direct/codex modes)
+- profile picture upload via multer
 
 ## Requirements
 
 - Node.js 18+
 - Python 3.8+
-- MongoDB (local for now)
-- Installed Python packages from repo `requirements.txt`
+- MongoDB local or remote
+- Codex auth configured locally for `mode=codex`
 
-For `codex` mode:
-- Codex CLI available and authenticated
-- Codex SDK installed in this backend (`@openai/codex-sdk`)
-
-## Codex setup
-
-Install Codex CLI:
-
-```bash
-npm i -g @openai/codex
-```
-
-Install Codex SDK (already added in this backend):
-
-```bash
-npm install @openai/codex-sdk
-```
-
-Sign in using ChatGPT account or API key (Codex CLI flow), then confirm Codex works in this repository.
-
-## Run backend
+## Setup
 
 ```bash
 cd backend
@@ -47,7 +22,7 @@ npm install
 npm start
 ```
 
-Run local MongoDB (example with Homebrew service):
+Local MongoDB example:
 
 ```bash
 brew services start mongodb-community
@@ -55,11 +30,19 @@ brew services start mongodb-community
 
 ## Environment variables
 
+- `NODE_ENV` (default: `development`)
 - `PORT` (default: `3000`)
 - `LOG_LEVEL` (default: `info`)
+- `CORS_ALLOWED_ORIGINS` (default: `http://localhost:3001`, comma-separated)
 - `MONGODB_URI` (default: `mongodb://localhost:27017/`)
 - `MONGODB_DB_NAME` (default: `codex_seo_backend`)
 - `MONGODB_SERVER_SELECTION_TIMEOUT_MS` (default: `5000`)
+- `JWT_SECRET` (required in production)
+- `JWT_EXPIRES_IN` (default: `7d`)
+- `BCRYPT_ROUNDS` (default: `12`)
+- `PASSWORD_RESET_TTL_MS` (default: `3600000`)
+- `UPLOADS_DIR` (default: `../uploads`)
+- `PROFILE_PICTURE_MAX_BYTES` (default: `2097152`)
 - `PYTHON_BIN` (default: `python3`)
 - `PYTHON_SCRIPT_TIMEOUT_MS` (default: `45000`)
 - `SKILL_SCRIPTS_DIR` (default: `../skills/seo-audit/scripts`)
@@ -67,33 +50,27 @@ brew services start mongodb-community
 - `CODEX_TIMEOUT_MS` (default: `300000`)
 - `CODEX_WORKING_DIRECTORY` (default: `..`)
 - `CODEX_NETWORK_ACCESS_ENABLED` (default: `true`)
-- `CODEX_APPROVAL_POLICY` (default: `on-request`)
+- `CODEX_APPROVAL_POLICY` (default: `never`)
 - `CODEX_SANDBOX_MODE` (default: `workspace-write`)
 - `CODEX_MODEL` (optional)
 
-Per-request Codex timeout override is supported via `options.timeoutMs` (milliseconds, max 900000).
+## Public vs protected routes
 
-## Endpoints
-
-### Health
-
+Public:
 - `GET /api/health`
+- `GET /api/jobs/:id`
+- `GET /api/seo/scripts`
+- `POST /api/seo/run-script`
+- `POST /api/auth/signup`
+- `POST /api/auth/signin`
+- `POST /api/auth/reset-password/request`
+- `POST /api/auth/reset-password/confirm`
+- `GET /uploads/...` (static uploaded assets)
 
-### SEO
-
-All POST SEO endpoints support:
-
-```json
-{
-  "url": "https://example.com",
-  "mode": "direct",
-  "options": {}
-}
-```
-
-`mode` can be `direct` or `codex`.
-
-Endpoints:
+Protected (Bearer JWT required):
+- `GET /api/auth/me`
+- `PATCH /api/auth/me`
+- `PATCH /api/auth/me/pfp`
 - `POST /api/seo/audit`
 - `POST /api/seo/technical`
 - `POST /api/seo/schema`
@@ -103,85 +80,97 @@ Endpoints:
 - `POST /api/seo/sitemap/analyze`
 - `POST /api/seo/sitemap/generate`
 
-Sitemap generate request:
+## Auth flow
 
-```json
-{
-  "mode": "direct",
-  "options": {
-    "origin": "https://example.com",
-    "urls": ["/", "/about", "/contact"]
-  }
-}
-```
+1. Signup/signin returns JWT.
+2. Client sends header: `Authorization: Bearer <token>`.
+3. Protected routes validate JWT in middleware.
 
-### Async jobs
+Reset-password flow:
+1. `POST /api/auth/reset-password/request` with email.
+2. Backend stores hashed token + expiry in Mongo.
+3. In development, raw token is returned in response (`devResetToken`) for testing.
+4. `POST /api/auth/reset-password/confirm` with token + new password.
 
-- `GET /api/jobs/:id`
+## Async SEO job flow
 
-`POST /api/seo/audit` always returns `202` and starts a background job.
+All SEO POST endpoints are async job-based:
+1. Validate request + JWT.
+2. Create Mongo job with `queued` status and `userId`.
+3. Return `202` immediately with `jobId`.
+4. Background runner executes direct/codex path.
+5. Logs append incrementally.
+6. Final structured result + markdown saved on completion.
+7. Poll `GET /api/jobs/:id`.
 
-### Backward-compatible script endpoints
+## Profile picture upload
 
-- `GET /api/seo/scripts`
-- `POST /api/seo/run-script`
-
-## Standard SEO response format
-
-```json
-{
-  "success": true,
-  "mode": "direct",
-  "endpoint": "audit",
-  "input": {},
-  "summary": "...",
-  "findings": [],
-  "recommendations": [],
-  "severity": "medium",
-  "score": 71,
-  "metadata": {},
-  "rawArtifacts": {},
-  "rawCodexOutput": null,
-  "errors": [],
-  "timestamp": "..."
-}
-```
-
-`rawCodexOutput` is populated in `codex` mode for debugging.
+- Endpoint: `PATCH /api/auth/me/pfp`
+- Content-Type: `multipart/form-data`
+- Field name: `pfp`
+- Allowed mime types: `image/jpeg`, `image/png`, `image/webp`
+- Max size: controlled by `PROFILE_PICTURE_MAX_BYTES`
+- Files stored locally in `uploads/profile-pictures`
 
 ## Curl examples
+
+Health:
 
 ```bash
 curl -s http://localhost:3000/api/health
 ```
 
+Signup:
+
+```bash
+curl -s -X POST http://localhost:3000/api/auth/signup \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Musti","email":"musti@example.com","password":"StrongPass123"}'
+```
+
+Signin:
+
+```bash
+curl -s -X POST http://localhost:3000/api/auth/signin \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"musti@example.com","password":"StrongPass123"}'
+```
+
+Protected async SEO request:
+
 ```bash
 curl -s -X POST http://localhost:3000/api/seo/audit \
   -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer <token>' \
   -d '{"url":"https://example.com","mode":"direct","options":{}}'
 ```
 
-```bash
-curl -s http://localhost:3000/api/jobs/<job-id>
-```
+Poll job:
 
 ```bash
-curl -s -X POST http://localhost:3000/api/seo/technical \
+curl -s http://localhost:3000/api/jobs/<jobId>
+```
+
+Profile update:
+
+```bash
+curl -s -X PATCH http://localhost:3000/api/auth/me \
   -H 'Content-Type: application/json' \
-  -d '{"url":"https://example.com","mode":"codex","options":{"threadId":null}}'
+  -H 'Authorization: Bearer <token>' \
+  -d '{"name":"Musti Tanveer","bio":"Founder"}'
 ```
 
+Profile picture upload:
+
 ```bash
-curl -s -X POST http://localhost:3000/api/seo/sitemap/generate \
-  -H 'Content-Type: application/json' \
-  -d '{"mode":"direct","options":{"origin":"https://example.com","urls":["/","/about"]}}'
+curl -s -X PATCH http://localhost:3000/api/auth/me/pfp \
+  -H 'Authorization: Bearer <token>' \
+  -F 'pfp=@/absolute/path/avatar.png'
 ```
 
-```bash
-## Notes and assumptions
+## Codex assumptions
 
-- `direct` mode is fully local and does not call Codex.
-- `codex` mode assumes Codex CLI auth/setup is complete in the runtime environment.
-- Codex output is requested as structured JSON, but malformed model output is still possible and is handled as API error.
-- Jobs are persisted to MongoDB.
-- In-process runner is intentionally simple and designed for later extraction into a dedicated worker.
+For `mode=codex`:
+- Codex CLI should be installed: `npm i -g @openai/codex`
+- Codex SDK should be installed in backend (`@openai/codex-sdk`)
+- Local Codex auth/session must already be configured

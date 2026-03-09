@@ -10,6 +10,7 @@ class JobService {
       status: job.status,
       endpoint: job.endpoint,
       mode: job.mode,
+      userId: job.userId ? String(job.userId) : null,
       input: job.input,
       logs: Array.isArray(job.logs) ? job.logs : [],
       resultJson: job.resultJson || null,
@@ -23,10 +24,11 @@ class JobService {
     };
   }
 
-  async createJob({ endpoint, mode, input }) {
+  async createJob({ endpoint, mode, input, userId = null }) {
     const job = await SeoJob.create({
       endpoint,
       mode,
+      userId,
       input,
       status: "queued",
       logs: [],
@@ -41,6 +43,23 @@ class JobService {
     }
     const job = await SeoJob.findById(id).lean();
     return this._serialize(job);
+  }
+
+  async listJobs({ userId, status, endpoint, limit = 50 }) {
+    const query = {};
+    if (userId && mongoose.isValidObjectId(userId)) {
+      query.userId = userId;
+    }
+    if (status) {
+      query.status = status;
+    }
+    if (endpoint) {
+      query.endpoint = endpoint;
+    }
+
+    const safeLimit = Math.max(1, Math.min(Number(limit) || 50, 200));
+    const jobs = await SeoJob.find(query).sort({ createdAt: -1 }).limit(safeLimit).lean();
+    return jobs.map((job) => this._serialize(job));
   }
 
   async appendLog(id, level, message, metadata) {
