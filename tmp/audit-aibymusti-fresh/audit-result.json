@@ -1,0 +1,134 @@
+{
+  "summary": "Executive summary: https://aibymusti.com shows a moderate SEO baseline with an overall health score of 35.2/100 from a fresh crawl of 1 URLs (1 HTML pages). The strongest area is technical accessibility (robots/sitemap/crawlability mostly working), while the biggest growth blockers are on-page metadata, content depth, schema coverage, and image accessibility. Priority sequence: (1) metadata and headings, (2) content expansion on key pages, (3) structured data rollout, (4) image alt remediation, and (5) AI-search readiness hardening via llms.txt and crawler policy.",
+  "findings": [
+    {
+      "severity": "critical",
+      "category": "on-page",
+      "message": "All crawled HTML pages (1/1) are missing meta descriptions."
+    },
+    {
+      "severity": "high",
+      "category": "content",
+      "message": "1/1 pages have thin visible copy (<300 words), limiting topical depth and long-tail coverage."
+    },
+    {
+      "severity": "high",
+      "category": "on-page",
+      "message": "1/1 pages have invalid H1 count (expected exactly one H1)."
+    },
+    {
+      "severity": "high",
+      "category": "schema",
+      "message": "Structured data is absent on most pages (1/1 without JSON-LD schema)."
+    },
+    {
+      "severity": "high",
+      "category": "technical",
+      "message": "robots.txt is not reliably accessible (HTTP 404)."
+    },
+    {
+      "severity": "high",
+      "category": "technical",
+      "message": "sitemap.xml is not reliably accessible (HTTP 404)."
+    },
+    {
+      "severity": "high",
+      "category": "security",
+      "message": "Missing recommended response headers: content-security-policy, strict-transport-security, x-frame-options, x-content-type-options, referrer-policy."
+    },
+    {
+      "severity": "medium",
+      "category": "ai-search",
+      "message": "llms.txt is missing or inaccessible (HTTP 404)."
+    },
+    {
+      "severity": "low",
+      "category": "images",
+      "message": "No <img> elements were discovered; verify if images are CSS/background only and ensure semantic alternatives exist."
+    },
+    {
+      "severity": "low",
+      "category": "ai-search",
+      "message": "robots.txt does not define explicit AI crawler policy (GPTBot/ClaudeBot/PerplexityBot/OAI-SearchBot)."
+    },
+    {
+      "severity": "low",
+      "category": "performance",
+      "message": "Visual/mobile checks were partially unavailable: BrowserType.launch: Executable doesn't exist at /Users/mustitanveer/Library/Caches/ms-playwright/chromium_headless_shell"
+    }
+  ],
+  "recommendations": [
+    "Create unique meta descriptions (140-160 chars) for every indexable page, starting with homepage, services, and project pages.",
+    "Increase informational depth on core pages to at least 500-900 words where intent supports it, with clear problem-solution sections and evidence.",
+    "Normalize heading structure to exactly one descriptive H1 per page and logical H2/H3 subsections.",
+    "Deploy Organization + WebSite + BreadcrumbList JSON-LD sitewide, then add Page-specific schema (Person/Project/Article as applicable).",
+    "Fix image accessibility by adding descriptive alt text for meaningful images and empty alt for decorative assets; keep lazy loading for below-the-fold media.",
+    "Add missing security headers at CDN/server level (at minimum CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).",
+    "Publish `llms.txt` and define explicit AI crawler directives in `robots.txt` for GPTBot, OAI-SearchBot, ClaudeBot, and PerplexityBot.",
+    "Monitor template-level SEO QA in CI: title length, meta description presence, canonical, single H1, schema validity, and image alt coverage."
+  ],
+  "severity": "critical",
+  "score": 35.2,
+  "metadata": {
+    "target_url": "https://aibymusti.com",
+    "audited_at_utc": "2026-03-09T14:56:56.593809+00:00",
+    "crawl": {
+      "max_pages": 500,
+      "pages_crawled": 1,
+      "html_pages": 1,
+      "non_200_pages": 0,
+      "sitemap_urls_discovered": 0,
+      "robots_status": 404,
+      "sitemap_status": 404,
+      "llms_status": 404
+    },
+    "category_scores": {
+      "technical_seo": 40.0,
+      "content_quality": 15.0,
+      "on_page_seo": 30.0,
+      "schema_structured_data": 15.0,
+      "performance_cwv_proxy": 95,
+      "images": 80,
+      "ai_search_readiness": 10
+    },
+    "key_metrics": {
+      "missing_meta_descriptions": 1,
+      "h1_issues": 1,
+      "thin_content_pages": 1,
+      "schema_missing_pages": 1,
+      "total_images": 0,
+      "images_missing_alt": 0,
+      "missing_security_headers": [
+        "content-security-policy",
+        "strict-transport-security",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy"
+      ],
+      "median_internal_links_per_page": 0,
+      "average_response_time_ms": 246
+    },
+    "visual_snapshot": {
+      "url": "https://aibymusti.com/",
+      "above_fold": {
+        "h1_visible": false,
+        "cta_visible": false,
+        "hero_image": null
+      },
+      "mobile": {
+        "viewport_meta": false,
+        "horizontal_scroll": false,
+        "touch_targets_ok": true
+      },
+      "layout": {
+        "overlapping_elements": [],
+        "text_overflow": []
+      },
+      "fonts": {
+        "base_size": null,
+        "readable": true
+      },
+      "error": "BrowserType.launch: Executable doesn't exist at /Users/mustitanveer/Library/Caches/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-mac-arm64/chrome-headless-shell\n\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551 Looks like Playwright was just installed or updated.       \u2551\n\u2551 Please run the following command to download new browsers: \u2551\n\u2551                                                            \u2551\n\u2551     playwright install                                     \u2551\n\u2551                                                            \u2551\n\u2551 <3 Playwright Team                                         \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d"
+    }
+  }
+}

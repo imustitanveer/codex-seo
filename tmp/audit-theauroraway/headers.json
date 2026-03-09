@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "url": "https://theauroraway.co.uk/",
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "cache-control": "public, s-maxage=216000",
+    "server": "Apache"
+  }
+}

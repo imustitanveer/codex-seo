@@ -90,10 +90,39 @@ Uninstall:
 
 ## Backend API (optional)
 
-A Node.js + Express backend lives in `backend/` with:
+A production-ready Node.js + Express backend lives in `backend/` and supports:
+- `direct` mode (local script/service execution)
+- `codex` mode (Codex SDK skill-driven execution)
+
+Codex setup for backend mode:
+
+```bash
+npm i -g @openai/codex
+npm install @openai/codex-sdk
+```
+
+Run backend:
+
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm start
+```
+
+Core endpoints:
 - `GET /api/health`
-- `GET /api/seo/scripts`
-- `POST /api/seo/run-script`
+- `POST /api/seo/audit`
+- `POST /api/seo/technical`
+- `POST /api/seo/schema`
+- `POST /api/seo/content`
+- `POST /api/seo/geo`
+- `POST /api/seo/page`
+- `POST /api/seo/sitemap/analyze`
+- `POST /api/seo/sitemap/generate`
+- `GET /api/jobs/:id`
+
+See `backend/README.md` for full request schemas and curl examples.
 
 ## Validation
 

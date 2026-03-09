@@ -12,9 +12,14 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
+    "@openai/codex-sdk": "^0.112.0",
     "dotenv": "^16.6.1",
     "express": "^4.21.2",
+    "mongoose": "^9.2.4",
     "pino": "^9.9.5",
-    "pino-http": "^10.5.0"
+    "pino-http": "^10.5.0",
+    "uuid": "^13.0.0",
+    "xml2js": "^0.6.2",
+    "zod": "^4.3.6"
   }
 }

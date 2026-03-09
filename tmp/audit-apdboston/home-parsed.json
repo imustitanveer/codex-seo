@@ -1,0 +1,1057 @@
+{
+  "title": "Renovation and Remodeling Experts in Cambridge, MA",
+  "meta_description": "American Precision Developers was founded in 2021 by Estenio Lima and Sara Yoffe, two passionate professionals with a shared vision for excellence.",
+  "meta_robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+  "canonical": "https://apdboston.com/",
+  "h1": [
+    "Renovation & Restoration Experts!"
+  ],
+  "h2": [
+    "Building Dreams with Precision, Care & Professionalism",
+    "Our Remodeling & Renovation Services",
+    "Additional Services",
+    "Our Recent Projects",
+    "Common Questions from Cambridge, MA Homeowners",
+    "Our Clients Say About Us",
+    "Ready to Start Your Renovation?"
+  ],
+  "h3": [
+    "BATHROOM REMODELING",
+    "KITCHEN REMODELING",
+    "Basement Renovations"
+  ],
+  "images": [
+    {
+      "src": "data:image/png+xml;base64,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",
+      "alt": "logo_white_background",
+      "width": "298",
+      "height": "134",
+      "loading": null
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20688%20580'%3E%3C/svg%3E",
+      "alt": "APD Owners",
+      "width": "688",
+      "height": "580",
+      "loading": null
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2087%2088'%3E%3C/svg%3E",
+      "alt": "Group 1000009909",
+      "width": "87",
+      "height": "88",
+      "loading": null
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2087%2088'%3E%3C/svg%3E",
+      "alt": "Group 1000009910",
+      "width": "87",
+      "height": "88",
+      "loading": "lazy"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2087%2088'%3E%3C/svg%3E",
+      "alt": "Group 1000009911",
+      "width": "87",
+      "height": "88",
+      "loading": "lazy"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20683%20455'%3E%3C/svg%3E",
+      "alt": "Renovation",
+      "width": "683",
+      "height": "455",
+      "loading": "lazy"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20682%20455'%3E%3C/svg%3E",
+      "alt": "KITCHEN",
+      "width": "682",
+      "height": "455",
+      "loading": "lazy"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20317%20157'%3E%3C/svg%3E",
+      "alt": "APD logo (transparent)",
+      "width": "317",
+      "height": "157",
+      "loading": null
+    }
+  ],
+  "links": {
+    "internal": [
+      {
+        "href": "https://apdboston.com/",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "Home",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/about-us",
+        "text": "About Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/",
+        "text": "Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/bathroom/",
+        "text": "Bathroom",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/basement-renovations/",
+        "text": "Basement Renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/kitchen/",
+        "text": "Kitchen",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/window-installation/",
+        "text": "Window Installation",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/dormers/",
+        "text": "Dormers",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/exterior-interior-painting/",
+        "text": "Exterior & Interior Painting",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/siding/",
+        "text": "Siding",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/decking/",
+        "text": "Decking",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/flooring/",
+        "text": "Flooring",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/accessory-dwelling-units-adus/",
+        "text": "Accessory Dwelling Units (ADUs)",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/masonry-stonework/",
+        "text": "Masonry & Stonework",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-general-contractor/",
+        "text": "General Contractor Cambridge, MA",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-ma-bathroom-remodeling-and-renovation/",
+        "text": "Bathroom Remodeling",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/projects/",
+        "text": "Projects",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/#test-sec",
+        "text": "Testimonials",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Contact Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Book An Appointment",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "Home",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/about-us",
+        "text": "About Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/",
+        "text": "Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/bathroom/",
+        "text": "Bathroom",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/basement-renovations/",
+        "text": "Basement Renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/kitchen/",
+        "text": "Kitchen",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/window-installation/",
+        "text": "Window Installation",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/dormers/",
+        "text": "Dormers",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/exterior-interior-painting/",
+        "text": "Exterior & Interior Painting",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/siding/",
+        "text": "Siding",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/decking/",
+        "text": "Decking",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/flooring/",
+        "text": "Flooring",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/accessory-dwelling-units-adus/",
+        "text": "Accessory Dwelling Units (ADUs)",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/masonry-stonework/",
+        "text": "Masonry & Stonework",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-general-contractor/",
+        "text": "General Contractor Cambridge, MA",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-ma-bathroom-remodeling-and-renovation/",
+        "text": "Bathroom Remodeling",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/projects/",
+        "text": "Projects",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/#test-sec",
+        "text": "Testimonials",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Contact Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Book An Appointment",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "Home",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/about-us",
+        "text": "About Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/",
+        "text": "Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/bathroom/",
+        "text": "Bathroom",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/basement-renovations/",
+        "text": "Basement Renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/kitchen/",
+        "text": "Kitchen",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/window-installation/",
+        "text": "Window Installation",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/dormers/",
+        "text": "Dormers",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/exterior-interior-painting/",
+        "text": "Exterior & Interior Painting",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/siding/",
+        "text": "Siding",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/decking/",
+        "text": "Decking",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/flooring/",
+        "text": "Flooring",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/accessory-dwelling-units-adus/",
+        "text": "Accessory Dwelling Units (ADUs)",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/masonry-stonework/",
+        "text": "Masonry & Stonework",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-general-contractor/",
+        "text": "General Contractor Cambridge, MA",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-ma-bathroom-remodeling-and-renovation/",
+        "text": "Bathroom Remodeling",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/projects/",
+        "text": "Projects",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/#test-sec",
+        "text": "Testimonials",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Contact Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Book An Appointment",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "Home",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/about-us",
+        "text": "About Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/",
+        "text": "Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/bathroom/",
+        "text": "Bathroom",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/basement-renovations/",
+        "text": "Basement Renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/kitchen/",
+        "text": "Kitchen",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/window-installation/",
+        "text": "Window Installation",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/dormers/",
+        "text": "Dormers",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/exterior-interior-painting/",
+        "text": "Exterior & Interior Painting",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/siding/",
+        "text": "Siding",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/decking/",
+        "text": "Decking",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/flooring/",
+        "text": "Flooring",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/accessory-dwelling-units-adus/",
+        "text": "Accessory Dwelling Units (ADUs)",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/masonry-stonework/",
+        "text": "Masonry & Stonework",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-general-contractor/",
+        "text": "General Contractor Cambridge, MA",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/cambridge-ma-bathroom-remodeling-and-renovation/",
+        "text": "Bathroom Remodeling",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/projects/",
+        "text": "Projects",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/#test-sec",
+        "text": "Testimonials",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Contact Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Book An Appointment",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Book Appointment",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/about-us",
+        "text": "Learn more about us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Book Appointment",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/bathroom/",
+        "text": "Explore Bathroom Remodeling in Cambridge",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/kitchen/%20",
+        "text": "See Our Kitchen Renovation Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/basement-renovations/",
+        "text": "Discover Basement Renovations in Cambridge",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/",
+        "text": "View All Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/bathroom/#bath-secc",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/bathroom/#bath-secc",
+        "text": "Recent bathroom renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/kitchen/#kitchen-secc",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/kitchen/#kitchen-secc",
+        "text": "Recent kitchen renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Schedule a Consultation",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "Home",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/about-us",
+        "text": "About Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/services/",
+        "text": "Services",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/blogs/",
+        "text": "Blogs",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/projects/",
+        "text": "Projects",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/contact-us/",
+        "text": "Contact Us",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/bathroom/",
+        "text": "Bathroom",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/kitchen/",
+        "text": "Kitchen",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/basement-renovations/",
+        "text": "Basement Renovations",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/dormers/",
+        "text": "Dormers",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/exterior-interior-painting/",
+        "text": "Exterior & Interior Paintings",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/siding/",
+        "text": "Siding",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/decking/",
+        "text": "Decking",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/flooring/",
+        "text": "Flooring",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/window-installation/",
+        "text": "Window Installation",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/accessory-dwelling-units-adus/",
+        "text": "Accessory Dwelling Units (ADUs)",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/masonry-stonework/",
+        "text": "Masonry & Stonework",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/",
+        "text": "American Precision Developers",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/terms-of-service",
+        "text": "Terms of Service",
+        "rel": []
+      },
+      {
+        "href": "https://apdboston.com/privacy/",
+        "text": "Privacy Policy",
+        "rel": []
+      }
+    ],
+    "external": [
+      {
+        "href": "tel:+16173121267",
+        "text": "(617) 312-1267",
+        "rel": []
+      },
+      {
+        "href": "tel:+16173121267",
+        "text": "Call us today at (617) 312-1267 for a free consultation",
+        "rel": []
+      },
+      {
+        "href": "https://admin.trustindex.io/api/googleWriteReview?place-id=ChIJY27XSP33UosRdCoTvLYAv2k",
+        "text": "",
+        "rel": [
+          "noopener"
+        ]
+      },
+      {
+        "href": "https://share.google/JpUaYhumgXlDWSmOH",
+        "text": "Address: 50 Follen St, Cambridge, MA 02138",
+        "rel": []
+      },
+      {
+        "href": "tel:+16173121267",
+        "text": "Phone: (617) 312-1267",
+        "rel": []
+      },
+      {
+        "href": "mailto:sara@apdboston.com",
+        "text": "Email: sara@apdboston.com",
+        "rel": []
+      },
+      {
+        "href": "https://www.facebook.com/people/American-Precision-Developers/100086635731819/",
+        "text": "Facebook",
+        "rel": []
+      },
+      {
+        "href": "https://www.instagram.com/americanprecisiondevelopers/",
+        "text": "Instagram",
+        "rel": []
+      }
+    ]
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Place",
+          "@id": "https://apdboston.com/#place",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "42.37814393632975",
+            "longitude": " -71.12132245077619"
+          },
+          "hasMap": "https://www.google.com/maps/search/?api=1&amp;query=42.37814393632975, -71.12132245077619",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "50 Follen Street",
+            "addressLocality": "Cambridge",
+            "addressRegion": "MA",
+            "postalCode": "02138",
+            "addressCountry": "US"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://apdboston.com/#organization",
+          "name": "American Precision Developers",
+          "url": "https://apdboston.com",
+          "sameAs": [
+            "https://www.facebook.com/people/American-Precision-Developers/100086635731819/",
+            "https://www.instagram.com/americanprecisiondevelopers/",
+            "https://g.co/kgs/NCgCbLn"
+          ],
+          "email": "sara@apdboston.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "50 Follen Street",
+            "addressLocality": "Cambridge",
+            "addressRegion": "MA",
+            "postalCode": "02138",
+            "addressCountry": "US"
+          },
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://apdboston.com/#logo",
+            "url": "https://apdboston.com/wp-content/uploads/2025/02/logo_white_background-11.png",
+            "contentUrl": "https://apdboston.com/wp-content/uploads/2025/02/logo_white_background-11.png",
+            "caption": "American Precision Developers",
+            "inLanguage": "en-US",
+            "width": "351",
+            "height": "157"
+          },
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+1 617-312-1267",
+              "contactType": "customer support"
+            }
+          ],
+          "description": "American Precision Developers was founded in 2021 by Estenio Lima and Sara Yoffe, two passionate professionals with a shared vision for excellence in construction and design.\u2028",
+          "legalName": "American Precision Developers",
+          "foundingDate": "2021",
+          "location": {
+            "@id": "https://apdboston.com/#place"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://apdboston.com/#website",
+          "url": "https://apdboston.com",
+          "name": "American Precision Developers",
+          "alternateName": "APD Boston",
+          "publisher": {
+            "@id": "https://apdboston.com/#organization"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://apdboston.com/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://apdboston.com/wp-content/uploads/2025/02/image10-e1740002362572.png",
+          "url": "https://apdboston.com/wp-content/uploads/2025/02/image10-e1740002362572.png",
+          "width": "200",
+          "height": "200",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://apdboston.com/#webpage",
+          "url": "https://apdboston.com/",
+          "name": "Renovation and Remodeling Experts in Cambridge, MA",
+          "datePublished": "2025-02-19T21:13:30+00:00",
+          "dateModified": "2025-11-10T19:57:51+00:00",
+          "about": {
+            "@id": "https://apdboston.com/#organization"
+          },
+          "isPartOf": {
+            "@id": "https://apdboston.com/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://apdboston.com/wp-content/uploads/2025/02/image10-e1740002362572.png"
+          },
+          "inLanguage": "en-US"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org/",
+      "@type": "WebSite",
+      "name": "American Precision Developers (APD) | Cambridge, MA",
+      "url": "https://apdboston.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "American Precision Developers (APD) | Cambridge, MA",
+      "alternateName": "APD",
+      "url": "https://apdboston.com/",
+      "logo": "https://apdboston.com/wp-content/uploads/2025/02/logo_white_background-1.png",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "(617)312-1267",
+        "contactType": "customer service",
+        "areaServed": "US",
+        "availableLanguage": "en"
+      },
+      "sameAs": [
+        "https://www.facebook.com/p/American-Precision-Developers-100086635731819/",
+        "https://www.yelp.com/biz/american-precision-developers-cambridge",
+        "https://cdn1.homeadvisor.com/rated.americanprecision.125108654.html",
+        "https://leadstal.com/sb/american-precision-developers-(apd)-boston",
+        "https://www.zoominfo.com/c/american-precision-developers-llc/1306915589",
+        "https://www.buildzoom.com/contractor/american-precision-developers-llc",
+        "https://www.angi.com/companylist/us/ma/cambridge/american-precision-developers%2C-llc-reviews-11389964.htm",
+        "https://www.harvardsquare.com/venue/american-precision-developers/",
+        "https://www.blockrenovation.com/guides/search?term=american+precision+developers&type=BLOG_POST",
+        "https://www.instagram.com/americanprecisiondevelopers/",
+        "https://americanprecisiondevelopers.com/"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "@id": "https://apdboston.com/#business",
+      "name": "American Precision Developers (APD) | Cambridge, MA",
+      "url": "https://apdboston.com/",
+      "description": "American Precision Developers is a trusted renovation and restoration company based in Cambridge, MA. We specialize in bathroom remodeling, kitchen renovations, basement finishing, siding installation, window replacements, and more. Founded by Estenio Lima and Sara Yoffe, we bring precision, professionalism, and quality craftsmanship from concept to completion.",
+      "image": "https://apdboston.com/wp-content/uploads/2025/02/logo_white_background-1.png",
+      "telephone": "(617)312-1267",
+      "priceRange": "$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "50 Follen Street, Cambridge MA 02138",
+        "addressRegion": "MA",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 42.378118,
+        "longitude": -71.121266
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/people/American-Precision-Developers/100086635731819/",
+        "https://www.instagram.com/americanprecisiondevelopers/"
+      ],
+      "founders": [
+        {
+          "@type": "Person",
+          "name": "Estenio Lima",
+          "jobTitle": "Founder & Master Carpenter"
+        },
+        {
+          "@type": "Person",
+          "name": "Sara Yoffe",
+          "jobTitle": "Co-Founder, Construction Supervisor & Real Estate Broker"
+        }
+      ],
+      "foundingDate": "2021",
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Boston, MA"
+        },
+        {
+          "@type": "Place",
+          "name": "Cambridge, MA"
+        },
+        {
+          "@type": "Place",
+          "name": "Arlington, MA"
+        },
+        {
+          "@type": "Place",
+          "name": "Watertown, MA"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Renovation and Remodeling Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Bathroom Remodeling",
+              "url": "https://apdboston.com/bathroom/",
+              "description": "Stylish and functional bathroom renovations for homes in Boston, Cambridge, Arlington, and Watertown."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kitchen Remodeling",
+              "url": "https://apdboston.com/kitchen/",
+              "description": "Modern and family-friendly kitchen designs and renovations tailored to your needs."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Basement Renovations",
+              "url": "https://apdboston.com/basement-renovations/",
+              "description": "Transform your basement into a livable, functional space for entertainment, storage, or extra living space."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Window Installation & Replacement",
+              "url": "https://apdboston.com/window-installation/",
+              "description": "Professional window installation and energy-efficient window replacements across Cambridge."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Siding Installation",
+              "url": "https://apdboston.com/siding/",
+              "description": "High-quality siding solutions to improve home appearance and durability."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Interior & Exterior Painting",
+              "url": "https://apdboston.com/exterior-interior-painting/",
+              "description": "Expert painting services for homes and buildings inside and out, with attention to detail and lasting finishes."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Decking & Outdoor Spaces",
+              "url": "https://apdboston.com/decking/",
+              "description": "Custom-built decks and outdoor living areas designed for comfort and durability."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Flooring",
+              "url": "https://apdboston.com/flooring/",
+              "description": "Complete flooring solutions including installation and refinishing of hardwood, tile, and vinyl."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Masonry & Stonework",
+              "url": "https://apdboston.com/masonry-stonework/",
+              "description": "Expert masonry and stonework services to enhance curb appeal and structural durability."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Dormer Additions",
+              "url": "https://apdboston.com/dormers/",
+              "description": "Add space, light, and style to your home with professionally designed dormer additions."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Accessory Dwelling Units (ADUs)",
+              "url": "https://apdboston.com/accessory-dwelling-units-adus/",
+              "description": "Design and construction of fully compliant ADUs for added living or rental space."
+            }
+          }
+        ]
+      },
+      "hasMap": "https://maps.app.goo.gl/A3LN8d1kENcaGiV19",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "15"
+      }
+    }
+  ],
+  "open_graph": {
+    "og:locale": "en_US",
+    "og:type": "website",
+    "og:title": "Renovation and Remodeling Experts in Cambridge, MA",
+    "og:description": "American Precision Developers was founded in 2021 by Estenio Lima and Sara Yoffe, two passionate professionals with a shared vision for excellence.",
+    "og:url": "https://apdboston.com/",
+    "og:site_name": "American Precision Developers",
+    "og:updated_time": "2025-11-10T19:57:51+00:00",
+    "og:image": "https://apdboston.com/wp-content/uploads/2025/04/apd-opengraph-picture.webp",
+    "og:image:secure_url": "https://apdboston.com/wp-content/uploads/2025/04/apd-opengraph-picture.webp",
+    "og:image:width": "1905",
+    "og:image:height": "900",
+    "og:image:alt": "apd opengraph picture",
+    "og:image:type": "image/webp"
+  },
+  "twitter_card": {
+    "twitter:card": "summary_large_image",
+    "twitter:title": "Renovation and Remodeling Experts in Cambridge, MA",
+    "twitter:description": "American Precision Developers was founded in 2021 by Estenio Lima and Sara Yoffe, two passionate professionals with a shared vision for excellence.",
+    "twitter:image": "https://apdboston.com/wp-content/uploads/2025/04/apd-opengraph-picture.webp",
+    "twitter:label1": "Written by",
+    "twitter:data1": "thedesigndev",
+    "twitter:label2": "Time to read",
+    "twitter:data2": "3 minutes"
+  },
+  "word_count": 603,
+  "hreflang": []
+}
