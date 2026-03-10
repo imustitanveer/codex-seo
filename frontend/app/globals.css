@@ -8,7 +8,9 @@
 
 body {
   @apply bg-slate-50 text-slate-900 antialiased;
-  background-image: radial-gradient(circle at 8% -2%, rgba(16, 185, 129, 0.12), transparent 38%), radial-gradient(circle at 90% 6%, rgba(37, 99, 235, 0.08), transparent 34%);
+  background-image: radial-gradient(circle at 8% -2%, rgba(16, 185, 129, 0.12), transparent 38%),
+    radial-gradient(circle at 90% 6%, rgba(37, 99, 235, 0.08), transparent 34%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
 
 .gradient-surface {
@@ -16,7 +18,7 @@ body {
 }
 
 .card {
-  @apply rounded-2xl border border-slate-200/80 bg-white/95 shadow-soft backdrop-blur;
+  @apply rounded-2xl border border-slate-200/80 bg-white/95 shadow-soft backdrop-blur transition duration-300;
 }
 
 .card-muted {
@@ -25,6 +27,29 @@ body {
 
 .section-title {
   @apply text-3xl font-semibold tracking-tight text-slate-900;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-brand-700 via-emerald-500 to-cyan-600 bg-clip-text text-transparent;
+}
+
+.premium-panel {
+  @apply relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/90 shadow-soft backdrop-blur;
+}
+
+.premium-panel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.08));
+  filter: blur(24px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.premium-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .kicker {
@@ -48,7 +73,7 @@ body {
 }
 
 .skeleton {
-  @apply animate-pulse rounded-xl bg-slate-200;
+  @apply animate-pulse rounded-xl bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200;
 }
 
 .empty-state {

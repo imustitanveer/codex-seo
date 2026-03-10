@@ -1,15 +1,24 @@
 'use client';
 
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { authApi } from '@/services/auth-api';
 
 const AuthContext = createContext(null);
 const TOKEN_KEY = 'seo_auth_token';
 
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
   const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const clearSession = useCallback(() => {
+    localStorage.removeItem(TOKEN_KEY);
+    setToken(null);
+    setUser(null);
+    queryClient.clear();
+  }, [queryClient]);
 
   useEffect(() => {
     const stored = localStorage.getItem(TOKEN_KEY);
@@ -23,10 +32,20 @@ export function AuthProvider({ children }) {
       .me(stored)
       .then((res) => setUser(res?.data?.user || null))
       .catch(() => {
-        localStorage.removeItem(TOKEN_KEY);
-        setToken(null);
+        clearSession();
       })
       .finally(() => setLoading(false));
+  }, [clearSession]);
+
+  useEffect(() => {
+    const onStorage = (event) => {
+      if (event.key === TOKEN_KEY && !event.newValue) {
+        setToken(null);
+        setUser(null);
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   const saveAuth = (nextToken, nextUser) => {
@@ -35,10 +54,9 @@ export function AuthProvider({ children }) {
     setUser(nextUser);
   };
 
-  const logout = () => {
-    localStorage.removeItem(TOKEN_KEY);
-    setToken(null);
-    setUser(null);
+  const logout = async () => {
+    clearSession();
+    return { success: true };
   };
 
   const refreshUser = async () => {

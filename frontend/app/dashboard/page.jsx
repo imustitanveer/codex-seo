@@ -3,11 +3,14 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { Activity, Clock3, ShieldAlert, Trophy } from 'lucide-react';
 import { AuthGuard } from '@/components/auth-guard';
 import { UrlSubmissionPanel } from '@/components/url-submission-panel';
 import { JobTable } from '@/components/job-table';
+import { LoadingPanel, ErrorPanel } from '@/components/ui/state-panel';
+import { AnimatedNumber } from '@/components/ui/animated-number';
 import { seoApi } from '@/services/seo-api';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -34,7 +37,7 @@ export default function DashboardPage() {
   }, [jobs, search]);
 
   const completed = jobs.filter((j) => j.status === 'completed');
-  const avgScore = completed.length ? Math.round(completed.reduce((a, b) => a + (b.resultJson?.score || 0), 0) / completed.length) : '-';
+  const avgScore = completed.length ? Math.round(completed.reduce((a, b) => a + (b.resultJson?.score || 0), 0) / completed.length) : 0;
   const runningCount = jobs.filter((j) => j.status === 'running').length;
   const failedCount = jobs.filter((j) => j.status === 'failed').length;
 
@@ -65,7 +68,7 @@ export default function DashboardPage() {
                 <button
                   key={item}
                   onClick={() => setStatus(item)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm capitalize ${status === item ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+                  className={`rounded-lg border px-3 py-1.5 text-sm capitalize transition ${status === item ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}
                 >
                   {item}
                 </button>
@@ -76,16 +79,9 @@ export default function DashboardPage() {
         </div>
 
         {jobsQuery.isLoading ? (
-          <div className="grid gap-3">
-            <div className="skeleton h-24" />
-            <div className="skeleton h-24" />
-            <div className="skeleton h-24" />
-          </div>
+          <LoadingPanel message="Loading your latest job history..." />
         ) : jobsQuery.error ? (
-          <div className="empty-state">
-            <p className="text-base font-semibold text-red-700">Unable to load jobs</p>
-            <p className="mt-1 text-sm text-red-600">{jobsQuery.error.message}</p>
-          </div>
+          <ErrorPanel title="Unable to load jobs" message={jobsQuery.error.message} />
         ) : (
           <JobTable jobs={filtered} />
         )}
@@ -103,12 +99,23 @@ function StatCard({ icon: Icon, title, value, tone }) {
   };
 
   return (
-    <div className="card p-4">
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -3 }}
+      transition={{ type: "spring", stiffness: 220, damping: 18 }}
+      className="premium-panel p-4"
+    >
       <div className={`inline-flex rounded-lg bg-gradient-to-r p-2 ${tones[tone] || tones.default}`}>
         <Icon className="h-4 w-4" />
       </div>
       <p className="mt-3 text-xs uppercase tracking-wide text-slate-500">{title}</p>
-      <p className="mt-1 text-2xl font-semibold tracking-tight">{value}</p>
-    </div>
+      <p className="mt-1 text-2xl font-semibold tracking-tight"><AnimatedNumber value={value} /></p>
+      <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100">
+        <div className={`h-full rounded-full bg-gradient-to-r ${
+          tone === "green" ? "from-emerald-400 to-brand-500" : tone === "blue" ? "from-blue-400 to-cyan-500" : tone === "red" ? "from-rose-400 to-red-500" : "from-slate-400 to-slate-500"
+        }`} style={{ width: `${Math.min(100, Number(value || 0) > 0 ? 70 : 20)}%` }} />
+      </div>
+    </motion.div>
   );
 }

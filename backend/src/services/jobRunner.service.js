@@ -68,7 +68,12 @@ class JobRunnerService {
         rawCodexOutput: execution.rawCodexOutput || null,
         errors: [],
       });
-      const resultMarkdown = reportFormatter.toMarkdown(resultJson);
+      const resultMarkdown = reportFormatter.toMarkdown(resultJson, {
+        status: "completed",
+        createdAt: job.createdAt,
+        startedAt: job.startedAt,
+        finishedAt: new Date().toISOString(),
+      });
 
       await log("info", "Saving final result");
       await jobService.completeJob(job.jobId, {

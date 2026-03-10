@@ -19,16 +19,18 @@ export function UrlSubmissionPanel({ onJobCreated }) {
 
   const mutation = useMutation({
     mutationFn: async () => {
+      const timeoutMs = mode === 'codex' ? (selectedService === 'audit' ? 600000 : 360000) : undefined;
       const payload =
         selectedService === 'sitemapGenerate'
           ? {
               mode,
               options: {
                 origin: url,
-                urls: sitemapUrls.split('\n').map((v) => v.trim()).filter(Boolean)
+                urls: sitemapUrls.split('\n').map((v) => v.trim()).filter(Boolean),
+                ...(timeoutMs ? { timeoutMs } : {})
               }
             }
-          : { url, mode, options: {} };
+          : { url, mode, options: timeoutMs ? { timeoutMs } : {} };
       return seoApi.createJob({ endpoint: service.endpoint, token, payload });
     },
     onSuccess: (res) => {

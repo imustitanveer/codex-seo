@@ -15,7 +15,7 @@ export function JobTable({ jobs = [] }) {
 
   return (
     <>
-      <div className="card hidden overflow-hidden lg:block">
+      <div className="premium-panel hidden overflow-hidden lg:block">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-100/80 text-slate-600">
             <tr>
@@ -44,7 +44,7 @@ export function JobTable({ jobs = [] }) {
 
       <div className="grid gap-3 lg:hidden">
         {jobs.map((job) => (
-          <Link key={job.jobId} href={`/dashboard/jobs/${job.jobId}`} className="card p-4">
+          <Link key={job.jobId} href={`/dashboard/jobs/${job.jobId}`} className="card p-4 transition hover:-translate-y-0.5 hover:shadow-xl">
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-semibold capitalize">{job.endpoint}</p>
               <StatusBadge status={job.status} />

@@ -31,7 +31,7 @@ const env = {
   profilePictureMaxBytes: toNumber(process.env.PROFILE_PICTURE_MAX_BYTES, 2 * 1024 * 1024),
   pythonBin: process.env.PYTHON_BIN || "python3",
   pythonScriptTimeoutMs: toNumber(process.env.PYTHON_SCRIPT_TIMEOUT_MS, 45000),
-  codexTimeoutMs: toNumber(process.env.CODEX_TIMEOUT_MS, 300000),
+  codexTimeoutMs: toNumber(process.env.CODEX_TIMEOUT_MS, 360000),
   codexModel: process.env.CODEX_MODEL || undefined,
   codexApprovalPolicy: process.env.CODEX_APPROVAL_POLICY || "never",
   codexSandboxMode: process.env.CODEX_SANDBOX_MODE || "workspace-write",

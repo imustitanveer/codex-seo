@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { authApi } from '@/services/auth-api';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -12,6 +12,14 @@ export default function SigninPage() {
   const [form, setForm] = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [banner, setBanner] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('logout') === 'success') {
+      setBanner('Signed out successfully. See you soon.');
+    }
+  }, []);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -40,6 +48,7 @@ export default function SigninPage() {
       </div>
       <div className="card p-6 md:p-8">
         <h2 className="text-2xl font-semibold">Sign in</h2>
+        {banner && <p className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{banner}</p>}
         <form className="mt-6 space-y-4" onSubmit={onSubmit}>
           <input className="input" placeholder="Email" type="email" value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} required />
           <input className="input" placeholder="Password" type="password" value={form.password} onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))} required />

@@ -47,7 +47,7 @@ brew services start mongodb-community
 - `PYTHON_SCRIPT_TIMEOUT_MS` (default: `45000`)
 - `SKILL_SCRIPTS_DIR` (default: `../skills/seo-audit/scripts`)
 - `TEMP_OUTPUT_DIR` (default: `../tmp/api`)
-- `CODEX_TIMEOUT_MS` (default: `300000`)
+- `CODEX_TIMEOUT_MS` (default: `360000`)
 - `CODEX_WORKING_DIRECTORY` (default: `..`)
 - `CODEX_NETWORK_ACCESS_ENABLED` (default: `true`)
 - `CODEX_APPROVAL_POLICY` (default: `never`)

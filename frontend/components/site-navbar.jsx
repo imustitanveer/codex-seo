@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useAuth } from '@/providers/auth-provider';
@@ -19,17 +19,26 @@ function Avatar({ user }) {
 }
 
 export function SiteNavbar() {
-  const pathname = usePathname();
   const router = useRouter();
   const { user, isAuthenticated, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   const links = [
     { href: '/#features', label: 'Features' },
     { href: '/#workflow', label: 'Workflow' },
     { href: '/#results', label: 'Reports' }
   ];
+
+  const handleLogout = async () => {
+    setIsSigningOut(true);
+    await logout();
+    setOpen(false);
+    setMobileOpen(false);
+    setIsSigningOut(false);
+    router.replace('/signin?logout=success');
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
@@ -66,14 +75,11 @@ export function SiteNavbar() {
                   <Link onClick={() => setOpen(false)} href="/dashboard" className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-100">Dashboard</Link>
                   <Link onClick={() => setOpen(false)} href="/profile" className="block rounded-lg px-3 py-2 text-sm hover:bg-slate-100">Edit Profile</Link>
                   <button
-                    onClick={() => {
-                      logout();
-                      setOpen(false);
-                      if (pathname?.startsWith('/dashboard') || pathname === '/profile') router.push('/signin');
-                    }}
-                    className="block w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+                    onClick={handleLogout}
+                    disabled={isSigningOut}
+                    className="block w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 disabled:opacity-60"
                   >
-                    Logout
+                    {isSigningOut ? 'Signing out...' : 'Logout'}
                   </button>
                 </div>
               )}
@@ -97,9 +103,14 @@ export function SiteNavbar() {
               <Link className="btn-primary flex-1" href="/signup">Start free</Link>
             </div>
           ) : (
-            <div className="flex gap-2">
-              <Link className="btn-secondary flex-1" href="/dashboard">Dashboard</Link>
-              <Link className="btn-secondary flex-1" href="/profile">Profile</Link>
+            <div className="grid gap-2">
+              <div className="flex gap-2">
+                <Link className="btn-secondary flex-1" href="/dashboard">Dashboard</Link>
+                <Link className="btn-secondary flex-1" href="/profile">Profile</Link>
+              </div>
+              <button className="btn-secondary text-red-600" onClick={handleLogout} disabled={isSigningOut}>
+                {isSigningOut ? 'Signing out...' : 'Logout'}
+              </button>
             </div>
           )}
         </div>

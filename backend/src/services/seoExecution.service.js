@@ -110,7 +110,12 @@ class SeoExecutionService {
     }
 
     if (endpoint === "audit") {
-      base.push("Run a full audit with executive summary, findings, recommendations, and score.");
+      base.push(
+        "Run a practical, best-effort audit focused on high-impact issues; do not attempt a deep full-site crawl."
+      );
+      base.push(
+        "Prefer homepage + key technical checks and return concise findings/recommendations quickly."
+      );
     }
 
     if (endpoint === "technical") {
@@ -144,18 +149,60 @@ class SeoExecutionService {
     return base.join("\n");
   }
 
+  _resolveCodexTimeoutMs(endpoint, options = {}) {
+    if (Number.isFinite(options.timeoutMs) && options.timeoutMs > 0) {
+      return options.timeoutMs;
+    }
+    if (endpoint === "audit") {
+      return 600000;
+    }
+    return 360000;
+  }
+
   async executeCodex({ endpoint, input, options, onLog }) {
     const prompt = this._buildCodexPrompt({ endpoint, input, options });
     onLog({ level: "info", message: "Dispatching audit prompt", metadata: { endpoint } });
 
-    const result = await codexService.runPrompt({
-      endpoint,
-      prompt,
-      outputSchema: OUTPUT_SCHEMA,
-      threadId: options.threadId || null,
-      timeoutMs: options.timeoutMs,
-      onLog,
-    });
+    const timeoutMs = this._resolveCodexTimeoutMs(endpoint, options);
+    let result;
+    try {
+      result = await codexService.runPrompt({
+        endpoint,
+        prompt,
+        outputSchema: OUTPUT_SCHEMA,
+        threadId: options.threadId || null,
+        timeoutMs,
+        onLog,
+      });
+    } catch (error) {
+      const canRetry = error.code === "CODEX_TIMEOUT" && endpoint === "audit" && !options.timeoutMs;
+      if (!canRetry) {
+        throw error;
+      }
+
+      onLog({
+        level: "warn",
+        message: "Audit timed out; retrying with compact fallback prompt",
+        metadata: { endpoint, timeoutMs },
+      });
+
+      const fallbackPrompt = [
+        `Use the installed Codex SEO skill $${ENDPOINT_TO_SKILL.audit}.`,
+        `Target URL: ${input.url}`,
+        "Run a compact audit with maximum 10 findings and 8 recommendations.",
+        "Focus only on critical/high technical SEO, schema presence, and core on-page issues.",
+        "Return JSON only matching the required schema.",
+      ].join("\n");
+
+      result = await codexService.runPrompt({
+        endpoint,
+        prompt: fallbackPrompt,
+        outputSchema: OUTPUT_SCHEMA,
+        threadId: options.threadId || null,
+        timeoutMs: 480000,
+        onLog,
+      });
+    }
 
     onLog({ level: "info", message: "Parsing structured output" });
     const parsed = result.parsed;

@@ -3,15 +3,52 @@
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-import ReactMarkdown from 'react-markdown';
-import { AlertTriangle, FileDown, Flag, Gauge, ListTree, Timer } from 'lucide-react';
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Tooltip,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  RadarChart,
+  PolarGrid,
+  PolarAngleAxis,
+  PolarRadiusAxis,
+  Radar,
+} from 'recharts';
+import { CalendarClock, Gauge, ListTree, PlayCircle } from 'lucide-react';
 import { AuthGuard } from '@/components/auth-guard';
 import { seoApi } from '@/services/seo-api';
 import { StatusBadge } from '@/components/status-badge';
+import { LoadingPanel, ErrorPanel, EmptyPanel } from '@/components/ui/state-panel';
+import { AnimatedNumber } from '@/components/ui/animated-number';
+import { ExecutiveSummaryCard } from '@/components/report/executive-summary-card';
+import { FindingsBoard } from '@/components/report/findings-board';
+import { RecommendationsPlan } from '@/components/report/recommendations-plan';
+import { LogsTimeline } from '@/components/report/logs-timeline';
+import { RawOutputPanel } from '@/components/report/raw-output-panel';
+import { MarkdownReport } from '@/components/report/markdown-report';
+import {
+  categoryCounts,
+  computeDurationMs,
+  deriveHighlights,
+  formatDuration,
+  severityCounts,
+} from '@/utils/report-helpers';
 
-const severityColors = { critical: '#ef4444', high: '#f97316', medium: '#f59e0b', low: '#10b981', info: '#64748b' };
+const severityColors = {
+  critical: '#ef4444',
+  high: '#f97316',
+  medium: '#f59e0b',
+  low: '#0ea5e9',
+  info: '#14b8a6',
+};
 
 export default function JobDetailPage() {
   const { id } = useParams();
@@ -21,153 +58,140 @@ export default function JobDetailPage() {
     refetchInterval: (q) => {
       const status = q.state.data?.job?.status;
       return status === 'running' || status === 'queued' ? 5000 : false;
-    }
+    },
   });
 
   const job = query.data?.job;
-  const findings = job?.resultJson?.findings || [];
+  const result = job?.resultJson || {};
+  const findings = Array.isArray(result.findings) ? result.findings : [];
+  const recommendations = Array.isArray(result.recommendations) ? result.recommendations : [];
+  const score = Number(result.score || 0);
 
-  const severityData = useMemo(() => {
-    const map = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
-    findings.forEach((f) => {
-      map[f.severity || 'info'] += 1;
-    });
-    return Object.entries(map).map(([name, value]) => ({ name, value })).filter((x) => x.value > 0);
-  }, [findings]);
+  const severityMap = useMemo(() => severityCounts(findings), [findings]);
+  const categoryMap = useMemo(() => categoryCounts(findings), [findings]);
+  const { priorities, strengths } = useMemo(() => deriveHighlights(findings), [findings]);
 
-  const categoryData = useMemo(() => {
-    const map = {};
-    findings.forEach((f) => {
-      const c = f.category || 'general';
-      map[c] = (map[c] || 0) + 1;
-    });
-    return Object.entries(map).map(([category, count]) => ({ category, count }));
-  }, [findings]);
+  const severityData = useMemo(
+    () =>
+      Object.entries(severityMap)
+        .map(([name, value]) => ({ name, value }))
+        .filter((item) => item.value > 0),
+    [severityMap]
+  );
 
-  const score = job?.resultJson?.score;
+  const categoryData = useMemo(
+    () => Object.entries(categoryMap).map(([category, count]) => ({ category, count })),
+    [categoryMap]
+  );
+
+  const radarData = useMemo(
+    () => categoryData.slice(0, 6).map((item) => ({ subject: item.category, value: item.count })),
+    [categoryData]
+  );
+
+  const durationLabel = formatDuration(computeDurationMs(job));
 
   return (
     <AuthGuard>
       <div className="app-shell space-y-6 py-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <Link href="/dashboard" className="text-sm text-brand-700 hover:underline">← Back to dashboard</Link>
+            <Link href="/dashboard" className="text-sm text-brand-700 hover:underline">
+              ← Back to dashboard
+            </Link>
             <h1 className="mt-2 text-3xl font-semibold capitalize">{job?.endpoint || 'SEO Job'} report</h1>
-            <p className="mt-1 text-sm text-slate-600">Job ID: <span className="font-mono text-xs">{id}</span></p>
+            <p className="mt-1 text-xs text-slate-500">Job ID: {id}</p>
           </div>
           {job && <StatusBadge status={job.status} />}
         </div>
 
         {query.isLoading ? (
-          <div className="grid gap-3">
-            <div className="skeleton h-24" />
-            <div className="skeleton h-72" />
-            <div className="skeleton h-72" />
-          </div>
+          <LoadingPanel message="Rendering premium report..." />
         ) : query.error ? (
-          <div className="empty-state">
-            <p className="text-base font-semibold text-red-700">Unable to load job</p>
-            <p className="mt-1 text-sm text-red-600">{query.error.message}</p>
-          </div>
+          <ErrorPanel title="Unable to load report" message={query.error.message} />
         ) : !job ? (
-          <div className="empty-state">
-            <p className="text-base font-semibold">Job not found</p>
-            <p className="mt-1 text-sm text-slate-500">It may have expired or the ID is invalid.</p>
-          </div>
+          <EmptyPanel title="Job not found" message="It may have expired or the ID is invalid." />
         ) : (
           <>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <Metric icon={Gauge} title="Score" value={score ?? '-'} highlight />
-              <Metric icon={Flag} title="Severity" value={job.resultJson?.severity || '-'} />
-              <Metric icon={Timer} title="Created" value={new Date(job.createdAt).toLocaleString()} small />
-              <Metric icon={ListTree} title="Findings" value={findings.length} />
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              <TopMetric icon={Gauge} title="Score" value={<AnimatedNumber value={score} />} highlight />
+              <TopMetric icon={ListTree} title="Findings" value={<AnimatedNumber value={findings.length} />} />
+              <TopMetric icon={PlayCircle} title="Recommendations" value={<AnimatedNumber value={recommendations.length} />} />
+              <TopMetric icon={CalendarClock} title="Duration" value={durationLabel} />
+              <TopMetric icon={CalendarClock} title="Mode" value={job.mode || 'n/a'} />
             </div>
 
-            <div className="card p-5">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-sm font-semibold">Optimization score</p>
-                  <p className="text-xs text-slate-500">Calculated from the generated SEO report payload.</p>
-                </div>
-                <button className="btn-secondary"><FileDown className="mr-2 h-4 w-4" />Copy markdown</button>
-              </div>
-              <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-slate-100">
-                <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-brand-500 to-blue-500" style={{ width: `${Math.max(0, Math.min(Number(score || 0), 100))}%` }} />
-              </div>
-            </div>
+            <ExecutiveSummaryCard
+              summary={result.summary}
+              score={result.score}
+              severity={result.severity || 'info'}
+              priorities={priorities}
+              strengths={strengths}
+            />
 
             <div className="grid gap-4 xl:grid-cols-2">
-              <div className="card h-[320px] p-4">
-                <h3 className="font-semibold">Severity distribution</h3>
+              <ChartCard title="Severity composition" subtitle="Urgency profile of this report">
                 {severityData.length ? (
-                  <ResponsiveContainer width="100%" height="90%">
+                  <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie data={severityData} dataKey="value" nameKey="name" outerRadius={95} innerRadius={55}>
-                        {severityData.map((entry) => <Cell key={entry.name} fill={severityColors[entry.name]} />)}
+                      <Pie data={severityData} dataKey="value" nameKey="name" outerRadius={100} innerRadius={55}>
+                        {severityData.map((entry) => (
+                          <Cell key={entry.name} fill={severityColors[entry.name]} />
+                        ))}
                       </Pie>
-                      <Tooltip />
+                      <Tooltip contentStyle={tooltipStyle} />
                     </PieChart>
                   </ResponsiveContainer>
                 ) : (
-                  <EmptyMini text="No severity data available" />
+                  <MiniEmpty text="No severity values available" />
                 )}
-              </div>
-              <div className="card h-[320px] p-4">
-                <h3 className="font-semibold">Category heatmap</h3>
+              </ChartCard>
+
+              <ChartCard title="Category distribution" subtitle="Issue concentration by domain">
                 {categoryData.length ? (
-                  <ResponsiveContainer width="100%" height="90%">
+                  <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={categoryData}>
                       <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="category" tick={{ fontSize: 11 }} interval={0} angle={-18} textAnchor="end" height={64} />
+                      <XAxis dataKey="category" tick={{ fontSize: 11 }} interval={0} angle={-15} textAnchor="end" height={64} />
                       <YAxis allowDecimals={false} />
-                      <Tooltip />
+                      <Tooltip contentStyle={tooltipStyle} />
                       <Bar dataKey="count" fill="#10b981" radius={[8, 8, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <EmptyMini text="No category breakdown yet" />
+                  <MiniEmpty text="No category data available" />
                 )}
-              </div>
+              </ChartCard>
+            </div>
+
+            <ChartCard title="Issue radar" subtitle="Relative spread across top categories" height="h-[320px]">
+              {radarData.length ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadarChart data={radarData}>
+                    <PolarGrid />
+                    <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11 }} />
+                    <PolarRadiusAxis allowDecimals={false} />
+                    <Radar name="Findings" dataKey="value" stroke="#0d9488" fill="#14b8a6" fillOpacity={0.35} />
+                    <Tooltip contentStyle={tooltipStyle} />
+                  </RadarChart>
+                </ResponsiveContainer>
+              ) : (
+                <MiniEmpty text="Not enough category data for radar visualization" />
+              )}
+            </ChartCard>
+
+            <div className="grid gap-4 xl:grid-cols-2">
+              <FindingsBoard findings={findings} />
+              <RecommendationsPlan recommendations={recommendations} />
             </div>
 
             <div className="grid gap-4 xl:grid-cols-2">
-              <div className="card p-5">
-                <h3 className="font-semibold">Executive summary</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-700">{job.resultJson?.summary || 'No summary yet.'}</p>
-                <h4 className="mt-6 text-sm font-semibold uppercase tracking-wide text-slate-500">Recommendations</h4>
-                <ul className="mt-3 space-y-2 text-sm text-slate-700">
-                  {(job.resultJson?.recommendations || []).map((rec, idx) => (
-                    <li key={idx} className="rounded-xl border border-slate-200 bg-slate-50 p-3">{rec}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="card p-5">
-                <h3 className="font-semibold">Execution timeline</h3>
-                <div className="mt-3 max-h-80 space-y-2 overflow-y-auto pr-1">
-                  {(job.logs || []).map((log, idx) => (
-                    <div key={idx} className="relative rounded-xl border border-slate-200 p-3 text-xs">
-                      <span className="status-dot absolute left-3 top-3 bg-brand-500" />
-                      <div className="ml-4 flex justify-between gap-2"><span className="font-semibold uppercase text-slate-500">{log.level}</span><span className="text-slate-500">{new Date(log.timestamp).toLocaleTimeString()}</span></div>
-                      <p className="ml-4 mt-1 text-sm text-slate-700">{log.message}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <ExecutionMeta job={job} />
+              <LogsTimeline logs={job.logs || []} />
             </div>
 
-            <div className="card p-5">
-              <h3 className="font-semibold">Formatted report</h3>
-              <div className="prose mt-4 max-w-none prose-slate text-sm">
-                <ReactMarkdown>{job.resultMarkdown || 'No markdown report yet.'}</ReactMarkdown>
-              </div>
-            </div>
-
-            {job.error && (
-              <div className="card border-red-200 bg-red-50 p-5 text-sm text-red-700">
-                <div className="flex items-center gap-2"><AlertTriangle className="h-4 w-4" /><h3 className="font-semibold">Execution error</h3></div>
-                <pre className="mt-2 whitespace-pre-wrap">{JSON.stringify(job.error, null, 2)}</pre>
-              </div>
-            )}
+            <MarkdownReport markdown={job.resultMarkdown} />
+            <RawOutputPanel rawCodexOutput={job.rawCodexOutput} />
           </>
         )}
       </div>
@@ -175,20 +199,62 @@ export default function JobDetailPage() {
   );
 }
 
-function Metric({ icon: Icon, title, value, small, highlight }) {
+const tooltipStyle = {
+  borderRadius: 12,
+  border: '1px solid #e2e8f0',
+  boxShadow: '0 10px 28px -14px rgba(15,23,42,0.4)',
+};
+
+function TopMetric({ icon: Icon, title, value, highlight }) {
   return (
-    <div className="card p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-wide text-slate-500">{title}</p>
-          <p className={`mt-1 font-semibold ${small ? 'text-sm' : 'text-2xl'} ${highlight ? 'text-brand-700' : 'text-slate-900'}`}>{value}</p>
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="premium-panel p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs uppercase tracking-wide text-slate-500">{title}</p>
+        <div className="rounded-lg bg-slate-100 p-2 text-slate-600">
+          <Icon className="h-4 w-4" />
         </div>
-        <div className="rounded-lg bg-slate-100 p-2 text-slate-600"><Icon className="h-4 w-4" /></div>
+      </div>
+      <p className={`mt-2 text-2xl font-semibold tracking-tight ${highlight ? 'text-brand-700' : 'text-slate-900'}`}>{value}</p>
+    </motion.div>
+  );
+}
+
+function ChartCard({ title, subtitle, children, height = 'h-[320px]' }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`card p-4 ${height} bg-gradient-to-b from-white to-slate-50`}>
+      <h3 className="font-semibold">{title}</h3>
+      <p className="text-xs text-slate-500">{subtitle}</p>
+      <div className="mt-2 h-[82%]">{children}</div>
+    </motion.div>
+  );
+}
+
+function MiniEmpty({ text }) {
+  return <div className="flex h-full items-center justify-center text-sm text-slate-500">{text}</div>;
+}
+
+function ExecutionMeta({ job }) {
+  return (
+    <div className="card p-5">
+      <h3 className="text-lg font-semibold">Execution details</h3>
+      <div className="mt-3 grid gap-2 text-sm">
+        <Meta label="Endpoint" value={job.endpoint} />
+        <Meta label="Mode" value={job.mode} />
+        <Meta label="Status" value={job.status} />
+        <Meta label="Created" value={job.createdAt ? new Date(job.createdAt).toLocaleString() : 'n/a'} />
+        <Meta label="Started" value={job.startedAt ? new Date(job.startedAt).toLocaleString() : 'n/a'} />
+        <Meta label="Finished" value={job.finishedAt ? new Date(job.finishedAt).toLocaleString() : 'n/a'} />
+        <Meta label="Thread ID" value={job.resultJson?.metadata?.threadId || 'n/a'} mono />
       </div>
     </div>
   );
 }
 
-function EmptyMini({ text }) {
-  return <div className="flex h-full items-center justify-center text-sm text-slate-500">{text}</div>;
+function Meta({ label, value, mono }) {
+  return (
+    <div className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+      <span className="text-slate-500">{label}</span>
+      <span className={mono ? 'max-w-[65%] break-all font-mono text-xs text-slate-800' : 'text-right text-slate-800'}>{value}</span>
+    </div>
+  );
 }
