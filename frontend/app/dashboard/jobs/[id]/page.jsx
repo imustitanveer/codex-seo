@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -22,7 +22,7 @@ import {
   PolarRadiusAxis,
   Radar,
 } from 'recharts';
-import { CalendarClock, Gauge, ListTree, PlayCircle } from 'lucide-react';
+import { CalendarClock, Download, Gauge, ListTree, PlayCircle } from 'lucide-react';
 import { AuthGuard } from '@/components/auth-guard';
 import { seoApi } from '@/services/seo-api';
 import { StatusBadge } from '@/components/status-badge';
@@ -52,6 +52,7 @@ const severityColors = {
 
 export default function JobDetailPage() {
   const { id } = useParams();
+  const [downloadState, setDownloadState] = useState({ loading: false, error: '' });
   const query = useQuery({
     queryKey: ['job', id],
     queryFn: () => seoApi.getJob(id),
@@ -91,6 +92,26 @@ export default function JobDetailPage() {
 
   const durationLabel = formatDuration(computeDurationMs(job));
 
+  const handleDownloadHtml = async () => {
+    if (!job || job.status !== 'completed') return;
+    setDownloadState({ loading: true, error: '' });
+
+    try {
+      const { blob, filename } = await seoApi.downloadHtmlReport(id);
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(blobUrl);
+      setDownloadState({ loading: false, error: '' });
+    } catch (error) {
+      setDownloadState({ loading: false, error: error.message || 'Failed to download HTML report' });
+    }
+  };
+
   return (
     <AuthGuard>
       <div className="app-shell space-y-6 py-8">
@@ -102,8 +123,23 @@ export default function JobDetailPage() {
             <h1 className="mt-2 text-3xl font-semibold capitalize">{job?.endpoint || 'SEO Job'} report</h1>
             <p className="mt-1 text-xs text-slate-500">Job ID: {id}</p>
           </div>
-          {job && <StatusBadge status={job.status} />}
+          <div className="flex flex-wrap items-center gap-2">
+            {job && <StatusBadge status={job.status} />}
+            <button
+              onClick={handleDownloadHtml}
+              disabled={!job || job.status !== 'completed' || downloadState.loading}
+              className="btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              {downloadState.loading ? 'Generating HTML...' : 'Download HTML Report'}
+            </button>
+          </div>
         </div>
+        {downloadState.error && (
+          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {downloadState.error}
+          </div>
+        )}
 
         {query.isLoading ? (
           <LoadingPanel message="Rendering premium report..." />

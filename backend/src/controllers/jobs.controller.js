@@ -1,4 +1,5 @@
 const jobService = require("../services/job.service");
+const htmlReportService = require("../services/htmlReport.service");
 
 const listJobs = async (req, res, next) => {
   try {
@@ -47,7 +48,36 @@ const getJob = async (req, res, next) => {
   }
 };
 
+const getJobHtml = async (req, res, next) => {
+  try {
+    const job = await jobService.getJob(req.params.id);
+    if (!job) {
+      const error = new Error("Job not found");
+      error.statusCode = 404;
+      error.code = "JOB_NOT_FOUND";
+      throw error;
+    }
+
+    if (job.status !== "completed" || !job.resultJson) {
+      const error = new Error("HTML report is only available for completed jobs");
+      error.statusCode = 409;
+      error.code = "HTML_REPORT_NOT_READY";
+      throw error;
+    }
+
+    const html = htmlReportService.generate(job);
+    const filename = htmlReportService.createFilename(job);
+
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+    res.status(200).send(html);
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   listJobs,
   getJob,
+  getJobHtml,
 };
